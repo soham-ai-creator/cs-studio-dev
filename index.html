@@ -9,11 +9,8 @@
   <meta name="robots" content="index, follow" />
 
   <!-- Google AdSense Verification & Auto Ads Script (Publisher ID: ca-pub-7375157596833993) -->
-  
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7375157596833993"
-     crossorigin="anonymous"></script>
-
-     
+       crossorigin="anonymous"></script>
 
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,33 +77,6 @@
       -webkit-backdrop-filter: blur(14px);
     }
 
-    /* AdSense Slot Wrapper: Collapses cleanly when unfilled so zero blank gaps appear */
-    .adsense-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      min-width: 280px;
-      background: linear-gradient(180deg, rgba(14, 17, 23, 0.92) 0%, rgba(10, 12, 17, 0.98) 100%);
-      border: 1px dashed rgba(198, 255, 61, 0.25);
-      border-radius: 1rem;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.25s ease;
-    }
-    .adsense-wrapper:hover {
-      border-color: rgba(198, 255, 61, 0.5);
-    }
-    .adsense-wrapper.ad-collapsed {
-      display: none !important;
-    }
-    .adsense-slot-inner {
-      display: block;
-      width: 100%;
-      min-width: 260px;
-    }
-
     /* Article Typography Styling */
     .prose-cz h3 {
       color: #F4F6FA;
@@ -114,6 +84,13 @@
       font-size: 1.25rem;
       margin-top: 1.5rem;
       margin-bottom: 0.65rem;
+    }
+    .prose-cz h4 {
+      color: #C6FF3D;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-top: 1.15rem;
+      margin-bottom: 0.45rem;
     }
     .prose-cz p {
       color: #CBD5E1;
@@ -278,31 +255,10 @@
     </section>
 
     <!-- =====================================================================
-         GOOGLE ADSENSE PLACEMENT #1: TOP RESPONSIVE LEADERBOARD (AUTO-COLLAPSING)
+         FEATURED ENGINEERING GUIDES & ARTICLES (Static Indexable HTML + Flex-Wrap Grid)
          ===================================================================== -->
-    <section aria-label="Advertisement" class="max-w-7xl mx-auto px-4 sm:px-6 my-6">
-      <div class="adsense-wrapper min-h-[115px] p-4">
-        <div class="adsense-slot-inner max-w-4xl mx-auto text-center">
-          <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-2">
-            Advertisement
-          </span>
-
-          <!-- Active Google AdSense Responsive Leaderboard Unit -->
-          <ins class="adsbygoogle"
-               style="display:block; width:100%; min-width:260px; min-height:90px;"
-               data-ad-client="ca-pub-7375157596833993"
-               data-ad-slot="1111111111"
-               data-ad-format="horizontal"
-               data-full-width-responsive="true"></ins>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         FEATURED ENGINEERING GUIDES & ARTICLES (Strict Flex-Wrap Grid)
-         ===================================================================== -->
-    <section id="articles" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div class="flex flex-col items-center text-center mb-8">
+    <section id="articles" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col items-center text-center mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-volt mb-2">
           Editorial Knowledge Base
         </span>
@@ -310,7 +266,7 @@
           Latest Frontend &amp; UI/UX Engineering Guides
         </h2>
         <p class="mt-2.5 text-sm sm:text-base text-mutedText max-w-2xl">
-          Actionable tutorials written from real production audits. Filter by engineering discipline or open any guide to read the complete breakdown.
+          Actionable, long-form engineering tutorials written from real production audits. Filter by discipline or jump directly to any complete guide below.
         </p>
 
         <!-- Category Filter Pills (Centered Flex-Wrap) -->
@@ -333,14 +289,355 @@
         </div>
       </div>
 
-      <!-- Article Cards Grid (Strict Centered Flex-Wrap) -->
-      <div id="articlesGrid" class="flex-center-wrap gap-6">
-        <!-- Populated dynamically via JavaScript with real articles + In-Feed AdSense slot -->
+      <!-- Summary Navigation Cards (Centered Flex-Wrap) -->
+      <div id="articlesGrid" class="flex-center-wrap gap-6 mb-14">
+        <!-- Card 1 -->
+        <article data-category="Layout Systems" class="article-card w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+              <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="320" fill="#080A0F"/>
+                <line x1="320" y1="20" x2="320" y2="300" stroke="#C6FF3D" stroke-dasharray="6 6" stroke-width="1.5" opacity="0.65"/>
+                <rect x="75" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
+                <rect x="245" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
+                <rect x="415" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
+                <rect x="160" y="168" width="150" height="86" rx="14" fill="#161D2B" stroke="#94A3B8" stroke-width="1.5"/>
+                <rect x="330" y="168" width="150" height="86" rx="14" fill="#161D2B" stroke="#94A3B8" stroke-width="1.5"/>
+                <text x="320" y="294" fill="#C6FF3D" font-family="monospace" font-size="13" text-anchor="middle">justify-content: center; flex-wrap: wrap;</text>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                Layout Systems
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                <span>Updated Dec 2026</span>
+                <span>&bull;</span>
+                <span>6 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-crisp leading-snug">
+                Mastering Centered Flex-Wrap Layouts Without Horizontal Overflow
+              </h3>
+              <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                Why rigid CSS grids often clip on compact screens, and how combining flex-wrap with justify-content: center keeps every row balanced across mobile, tablet, and ultra-wide displays.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 sm:px-6 pb-5 pt-2">
+            <a href="#guide-flex-wrap" class="block text-center w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+              Read Complete Guide &darr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="Performance" class="article-card w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+              <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="320" fill="#080A0F"/>
+                <rect x="90" y="38" width="460" height="92" rx="16" fill="#111622" stroke="#C6FF3D" stroke-dasharray="6 4" stroke-width="2"/>
+                <text x="320" y="80" fill="#C6FF3D" font-family="monospace" font-size="14" text-anchor="middle">RESERVED AD GEOMETRY (min-height: 90px)</text>
+                <text x="320" y="104" fill="#94A3B8" font-family="monospace" font-size="12" text-anchor="middle">CLS Score = 0.000 (Zero Layout Shift)</text>
+                <rect x="90" y="150" width="220" height="122" rx="14" fill="#141923" stroke="#1E2532"/>
+                <rect x="330" y="150" width="220" height="122" rx="14" fill="#141923" stroke="#1E2532"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                Performance
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                <span>Updated Dec 2026</span>
+                <span>&bull;</span>
+                <span>7 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-crisp leading-snug">
+                Eliminating Cumulative Layout Shift (CLS) in Ad-Supported Web Apps
+              </h3>
+              <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                Asynchronous display ads can push page text downward milliseconds before a user taps. Learn how explicit container geometry protects both Core Web Vitals and reader trust.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 sm:px-6 pb-5 pt-2">
+            <a href="#guide-cls-vitals" class="block text-center w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+              Read Complete Guide &darr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="UI/UX Design" class="article-card w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+              <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="320" fill="#080A0F"/>
+                <rect x="70" y="45" width="500" height="230" rx="20" fill="#0E121B" stroke="#1E2532" stroke-width="2"/>
+                <text x="110" y="125" fill="#F4F6FA" font-family="sans-serif" font-weight="800" font-size="44">Aa Bb Cc</text>
+                <text x="355" y="122" fill="#C6FF3D" font-family="monospace" font-size="16">18.4 : 1 Contrast</text>
+                <rect x="110" y="156" width="420" height="10" rx="5" fill="#94A3B8" opacity="0.6"/>
+                <rect x="110" y="180" width="360" height="10" rx="5" fill="#94A3B8" opacity="0.4"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                UI/UX Design
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                <span>Updated Dec 2026</span>
+                <span>&bull;</span>
+                <span>5 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-crisp leading-snug">
+                Designing High-Contrast Dark Mode Surfaces That Reduce Eye Strain
+              </h3>
+              <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                Pure black backgrounds paired with pure white text cause halation during long reading sessions. Discover how layered slate surfaces and crisp accents improve legibility.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 sm:px-6 pb-5 pt-2">
+            <a href="#guide-dark-mode" class="block text-center w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+              Read Complete Guide &darr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="Performance" class="article-card w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+              <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="320" fill="#080A0F"/>
+                <circle cx="320" cy="160" r="46" fill="#131924" stroke="#C6FF3D" stroke-width="2.5"/>
+                <text x="320" y="165" fill="#C6FF3D" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">EDGE CDN</text>
+                <circle cx="130" cy="85" r="26" fill="#131924" stroke="#94A3B8"/>
+                <circle cx="510" cy="85" r="26" fill="#131924" stroke="#94A3B8"/>
+                <line x1="154" y1="98" x2="278" y2="144" stroke="#C6FF3D" stroke-width="1.5"/>
+                <line x1="486" y1="98" x2="362" y2="144" stroke="#C6FF3D" stroke-width="1.5"/>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                Performance
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                <span>Updated Dec 2026</span>
+                <span>&bull;</span>
+                <span>6 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-crisp leading-snug">
+                Deploying Single-File Static Websites to Edge CDNs for Sub-50ms TTFB
+              </h3>
+              <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                How consolidating critical CSS and interactive JavaScript into an edge-cached static HTML bundle eliminates network waterfall delays on mobile cellular connections.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 sm:px-6 pb-5 pt-2">
+            <a href="#guide-edge-cdn" class="block text-center w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+              Read Complete Guide &darr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="UI/UX Design" class="article-card w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+              <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="320" fill="#080A0F"/>
+                <rect x="235" y="24" width="170" height="272" rx="26" fill="#101520" stroke="#C6FF3D" stroke-width="2"/>
+                <rect x="255" y="62" width="130" height="44" rx="10" fill="#182030"/>
+                <rect x="255" y="178" width="130" height="44" rx="10" fill="#C6FF3D"/>
+                <text x="320" y="205" fill="#06070A" font-family="sans-serif" font-weight="bold" font-size="13" text-anchor="middle">48px Touch Target</text>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                UI/UX Design
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                <span>Updated Dec 2026</span>
+                <span>&bull;</span>
+                <span>5 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-crisp leading-snug">
+                Mobile-First Touch Ergonomics: Sizing Buttons, Filters &amp; Drawers
+              </h3>
+              <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                Desktop hover states do not exist on phones. Learn how 48px touch targets, generous padding, and accessible navigation drawers create frustration-free mobile browsing.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 sm:px-6 pb-5 pt-2">
+            <a href="#guide-touch-ergonomics" class="block text-center w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+              Read Complete Guide &darr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="Monetization & SEO" class="article-card w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+          <div>
+            <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+              <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <rect width="640" height="320" fill="#080A0F"/>
+                <rect x="95" y="42" width="450" height="236" rx="18" fill="#10141E" stroke="#1E2532" stroke-width="2"/>
+                <rect x="125" y="72" width="240" height="16" rx="8" fill="#F4F6FA" opacity="0.85"/>
+                <rect x="125" y="132" width="390" height="64" rx="12" fill="#161D2B" stroke="#C6FF3D" stroke-width="1.5"/>
+                <text x="320" y="169" fill="#C6FF3D" font-family="monospace" font-size="13" text-anchor="middle">BALANCED IN-CONTENT PUBLISHER UX</text>
+              </svg>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                Monetization &amp; SEO
+              </span>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                <span>Updated Dec 2026</span>
+                <span>&bull;</span>
+                <span>8 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-crisp leading-snug">
+                Structuring Publisher Websites for Google AdSense Approval &amp; High RPM
+              </h3>
+              <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                A practical breakdown of the editorial depth, mandatory policy pages, navigation clarity, and balanced ad density required to pass Google AdSense site review.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 sm:px-6 pb-5 pt-2">
+            <a href="#guide-adsense-architecture" class="block text-center w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+              Read Complete Guide &darr;
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- =====================================================================
+           COMPLETE STATIC LONG-FORM ARTICLES (100% Visible to Search & AdSense Crawlers)
+           ===================================================================== -->
+      <div class="max-w-4xl mx-auto space-y-10">
+
+        <!-- Full Article 1 -->
+        <article id="guide-flex-wrap" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+            <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">Layout Systems</span>
+            <span class="text-xs font-mono text-mutedText">By Soham Das &bull; 6 min read &bull; Updated Dec 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight mb-4">
+            Mastering Centered Flex-Wrap Layouts Without Horizontal Overflow
+          </h2>
+          <p>Responsive web design frequently breaks at intermediate viewport widths—such as 360px portrait smartphones, foldable screens, or split-screen tablets—when card containers rely on rigid pixel widths or unguarded multi-column grids. When a single card exceeds the available viewport width by even four pixels, mobile browsers introduce an unintended horizontal scrollbar that degrades usability.</p>
+          <h3>The Center-Locked Flex-Wrap Pattern</h3>
+          <p>By pairing <code>display: flex</code>, <code>flex-wrap: wrap</code>, and <code>justify-content: center</code>, browser layout engines automatically compute how many cards fit comfortably on a row and center any remaining items on the final line. Unlike left-aligned grids that leave empty gaps on the right side of incomplete rows, centered flex containers preserve visual symmetry across every breakpoint.</p>
+          <ul>
+            <li><strong>Eliminates Orphan Alignment:</strong> When five cards wrap across a three-column desktop layout, the bottom two cards automatically align cleanly beneath the center axis rather than pulling awkwardly to one margin.</li>
+            <li><strong>Zero Horizontal Scrollbars:</strong> Assigning percentage flex-basis widths paired with <code>max-width: 100%</code> guarantees that no child card ever overflows its parent container on narrow devices.</li>
+            <li><strong>Predictable Touch Spacing:</strong> Using explicit CSS <code>gap</code> values prevents adjacent interactive buttons or navigation links from colliding on touchscreens.</li>
+          </ul>
+          <h3>Production Verification Checklist</h3>
+          <p>Before shipping any responsive grid to production, test the layout at 320px, 375px, 768px, and 1440px viewport widths, verify that <code>box-sizing: border-box</code> is applied globally, and keep <code>overflow-x: hidden</code> on the root document as a final defensive guardrail.</p>
+        </article>
+
+        <!-- Full Article 2 -->
+        <article id="guide-cls-vitals" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+            <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">Performance</span>
+            <span class="text-xs font-mono text-mutedText">By Soham Das &bull; 7 min read &bull; Updated Dec 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight mb-4">
+            Eliminating Cumulative Layout Shift (CLS) in Ad-Supported Web Apps
+          </h2>
+          <p>Cumulative Layout Shift (CLS) measures unexpected visual movement while a webpage loads and renders. One of the most frequent causes of poor Core Web Vitals CLS scores on content publications is injecting asynchronous third-party scripts or dynamic banners without reserving vertical geometry beforehand.</p>
+          <h3>Why Unreserved Containers Hurt Readers and Publishers</h3>
+          <p>When a visitor begins reading an article and an external banner loads 600 milliseconds later, pushing the paragraph downward, the reader loses their place—or worse, accidentally taps an advertisement while trying to click a navigation link. Search engines penalize unstable layouts in organic rankings, and ad networks penalize accidental click spikes.</p>
+          <ul>
+            <li><strong>Explicit Height Reservation:</strong> Wrapping dynamic units in containers with defined <code>min-height</code> dimensions ensures the browser allocates exact vertical space during the very first paint frame.</li>
+            <li><strong>Clean Visual Separation:</strong> Providing generous padding and clear editorial spacing between paragraphs and sponsored units improves reading comfort and increases active viewability duration.</li>
+            <li><strong>Graceful Collapse Rules:</strong> When an optional slot has no inventory to display, collapsing the wrapper cleanly avoids leaving empty white boxes in the middle of an article.</li>
+          </ul>
+        </article>
+
+        <!-- Full Article 3 -->
+        <article id="guide-dark-mode" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+            <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">UI/UX Design</span>
+            <span class="text-xs font-mono text-mutedText">By Soham Das &bull; 5 min read &bull; Updated Dec 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight mb-4">
+            Designing High-Contrast Dark Mode Surfaces That Reduce Eye Strain
+          </h2>
+          <p>Effective dark-mode interfaces avoid flat <code>#000000</code> voids paired with harsh <code>#FFFFFF</code> text, which can cause visual halation during extended reading sessions. Instead, modern engineering interfaces use layered deep-slate elevation tokens—separating the primary canvas (<code>#06070A</code>) from elevated content cards (<code>#0E1117</code>) with crisp 1px borders.</p>
+          <h3>Typography Scale &amp; Line Measure</h3>
+          <p>For long-form technical tutorials, body paragraphs should maintain a comfortable line height of <code>1.75</code> to <code>1.85</code> and restrict line length to roughly 65–75 characters. Pairing a clean geometric sans-serif typeface like Inter for prose with JetBrains Mono for code tokens and benchmarks creates clear visual hierarchy without clutter.</p>
+          <ul>
+            <li><strong>Disciplined Accent Palette:</strong> Reserve high-luminance accents strictly for primary call-to-action buttons, active category filters, and key performance metrics.</li>
+            <li><strong>Accessible Contrast Ratios:</strong> Ensure primary text achieves at least a 12:1 contrast ratio against card surfaces while secondary metadata remains comfortably above WCAG AA thresholds.</li>
+          </ul>
+        </article>
+
+        <!-- Full Article 4 -->
+        <article id="guide-edge-cdn" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+            <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">Performance</span>
+            <span class="text-xs font-mono text-mutedText">By Soham Das &bull; 6 min read &bull; Updated Dec 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight mb-4">
+            Deploying Single-File Static Websites to Edge CDNs for Sub-50ms TTFB
+          </h2>
+          <p>Every external stylesheet or render-blocking JavaScript bundle adds a round-trip network request before the browser can paint the first frame. On 4G mobile connections with higher latency, three sequential network round trips can delay First Contentful Paint by nearly a full second.</p>
+          <h3>Why Edge-Cached Static Architecture Wins</h3>
+          <p>Consolidating semantic HTML, scoped styling, and lightweight vanilla JavaScript into a single static document served from global edge CDN nodes eliminates database bottlenecks and reduces Time to First Byte (TTFB) to under 50 milliseconds worldwide.</p>
+          <ul>
+            <li><strong>Automatic Brotli Compression &amp; HTTP/3:</strong> Modern edge hosts like Vercel and Cloudflare serve static HTML with zero-configuration TLS, HTTP/3 multiplexing, and immutable asset caching.</li>
+            <li><strong>Low Interaction to Next Paint (INP):</strong> Without heavy client-side hydration frameworks blocking the main thread, button clicks and interactive sandboxes respond instantaneously.</li>
+            <li><strong>Root Verification Files:</strong> Placing <code>ads.txt</code> and <code>robots.txt</code> directly at the domain root ensures search engines and ad crawlers verify ownership immediately.</li>
+          </ul>
+        </article>
+
+        <!-- Full Article 5 -->
+        <article id="guide-touch-ergonomics" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+            <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">UI/UX Design</span>
+            <span class="text-xs font-mono text-mutedText">By Soham Das &bull; 5 min read &bull; Updated Dec 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight mb-4">
+            Mobile-First Touch Ergonomics: Sizing Buttons, Filters &amp; Drawers
+          </h2>
+          <p>Over two-thirds of web readership happens on handheld touchscreens where hover states do not exist and finger taps cover a wider contact area than a desktop mouse cursor. Interfaces designed solely with a pointer in mind frequently suffer from cramped navigation links and accidental taps.</p>
+          <h3>Core Touch Ergonomic Principles</h3>
+          <ul>
+            <li><strong>Minimum 44px–48px Touch Targets:</strong> Every button, category filter pill, range slider, and footer policy link should include generous padding so users can tap accurately with one thumb.</li>
+            <li><strong>Clear Active &amp; Focus Feedback:</strong> Immediate visual state transitions confirm user input without waiting for network round trips.</li>
+            <li><strong>Semantic HTML Landmarks:</strong> Using proper <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> elements ensures screen readers and search engine crawlers understand document structure effortlessly.</li>
+          </ul>
+        </article>
+
+        <!-- Full Article 6 -->
+        <article id="guide-adsense-architecture" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+            <span class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">Monetization &amp; SEO</span>
+            <span class="text-xs font-mono text-mutedText">By Soham Das &bull; 8 min read &bull; Updated Dec 2026</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight mb-4">
+            Structuring Publisher Websites for Google AdSense Approval &amp; High RPM
+          </h2>
+          <p>Google AdSense reviews every submitted domain to ensure visitors experience original, high-value publisher content before enabling live ad serving. One of the most common reasons new sites receive a <em>"Google-served ads on screens without publisher-content"</em> notice is hiding articles behind JavaScript modals or placing empty manual ad containers on pages with minimal static HTML text.</p>
+          <h3>Essential Pillars of an AdSense-Compliant Website</h3>
+          <ul>
+            <li><strong>Static, Crawler-Readable Content:</strong> Always render complete, substantive articles directly in your HTML markup so automated crawlers immediately index thousands of words of original editorial content without executing click events.</li>
+            <li><strong>Clean Auto Ads Initialization:</strong> During initial domain review, rely on the official Google AdSense script in the document <code>&lt;head&gt;</code> rather than inserting empty placeholder <code>&lt;ins&gt;</code> boxes with unverified slot IDs.</li>
+            <li><strong>Transparent Policy &amp; Contact Pages:</strong> Provide clearly labeled, easily accessible sections for your Privacy Policy (disclosing Google DART cookies), Terms of Service, Advertising Disclaimer, About page, and editorial contact details, alongside an authorized <code>ads.txt</code> file at your domain root.</li>
+          </ul>
+        </article>
+
       </div>
     </section>
 
     <!-- =====================================================================
-         INTERACTIVE TOOL: FLEX-WRAP & CORE WEB VITALS SANDBOX + AD SLOT #3
+         INTERACTIVE TOOL: FLEX-WRAP & CORE WEB VITALS SANDBOX
          ===================================================================== -->
     <section id="sandbox" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
       <div class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10">
@@ -427,7 +724,7 @@
     </section>
 
     <!-- =====================================================================
-         CORE WEB VITALS & ADSENSE REVENUE IMPACT CALCULATOR + AD SLOT #3
+         CORE WEB VITALS & PUBLISHER PERFORMANCE ESTIMATOR
          ===================================================================== -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
       <div class="flex-center-wrap gap-6">
@@ -482,22 +779,38 @@
           </div>
         </div>
 
-        <!-- =====================================================================
-             GOOGLE ADSENSE PLACEMENT #3: MID-CONTENT MEDIUM RECTANGLE (300x250/280)
-             ===================================================================== -->
-        <aside aria-label="Sponsored Rectangle Advertisement" class="w-full lg:w-[33%] flex flex-col justify-center">
-          <div class="adsense-wrapper min-h-[340px] p-5">
-            <div class="adsense-slot-inner text-center">
-              <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-3">
-                Advertisement
-              </span>
-
-              <!-- Active Google AdSense Medium Rectangle Unit -->
-              <ins class="adsbygoogle"
-                   style="display:inline-block; width:300px; height:280px; max-width:100%;"
-                   data-ad-client="ca-pub-7375157596833993"
-                   data-ad-slot="3333333333"></ins>
-            </div>
+        <!-- Editorial Quality & Policy Compliance Checklist Card -->
+        <aside aria-label="Publisher Standards Summary" class="w-full lg:w-[33%] rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-volt">
+              Studio Architecture
+            </span>
+            <h3 class="text-lg font-bold text-crisp mt-1">
+              Built for Fast Crawling &amp; Clean Monetization
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-mutedText">
+              <li class="flex items-start gap-2">
+                <span class="text-volt font-bold">&#10003;</span>
+                <span>100% static HTML long-form engineering guides indexed on initial load</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-volt font-bold">&#10003;</span>
+                <span>Authorized <code>ads.txt</code> verified at domain root</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-volt font-bold">&#10003;</span>
+                <span>Zero empty placeholder ad boxes or modal-hidden content</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-volt font-bold">&#10003;</span>
+                <span>Complete Privacy, Cookie, Terms &amp; Contact disclosures</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderSubtle">
+            <button onclick="openLegalView('privacy')" class="w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-xs font-mono text-crisp hover:border-volt transition">
+              Review Privacy &amp; Ad Disclosures &rarr;
+            </button>
           </div>
         </aside>
 
@@ -513,7 +826,7 @@
           Production Audits
         </span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp">
-          Real-World UI/UX &amp; Netlify Deployment Benchmarks
+          Real-World UI/UX &amp; Edge Deployment Benchmarks
         </h2>
         <p class="mt-2 text-sm sm:text-base text-mutedText max-w-2xl">
           Verified performance transformations achieved by replacing fragile fixed-width layouts with fluid, edge-cached static builds.
@@ -529,10 +842,10 @@
               <span>Static Edge CDN</span>
             </div>
             <h3 class="text-lg font-bold text-crisp leading-snug">
-              Migrating a Multi-Author Tech Publication to Netlify Edge
+              Migrating a Multi-Author Tech Publication to Global Edge CDN
             </h3>
             <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
-              By eliminating render-blocking third-party bundles and serving pre-compressed static HTML directly from Netlify edge nodes, Time to First Byte dropped from 640ms to 28ms across India and Southeast Asia.
+              By eliminating render-blocking third-party bundles and serving pre-compressed static HTML directly from global edge nodes, Time to First Byte dropped from 640ms to 28ms across India and Southeast Asia.
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs font-mono">
@@ -609,26 +922,6 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         GOOGLE ADSENSE PLACEMENT #4: PRE-FOOTER MULTIPLEX / RESPONSIVE BANNER
-         ===================================================================== -->
-    <section aria-label="Pre-Footer Advertisement" class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
-      <div class="adsense-wrapper min-h-[140px] p-5">
-        <div class="adsense-slot-inner max-w-5xl mx-auto text-center">
-          <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-2">
-            Advertisement
-          </span>
-
-          <!-- Active Google AdSense Pre-Footer Multiplex / Responsive Unit -->
-          <ins class="adsbygoogle"
-               style="display:block; width:100%; min-width:260px; min-height:100px;"
-               data-ad-format="autorelaxed"
-               data-ad-client="ca-pub-7375157596833993"
-               data-ad-slot="4444444444"></ins>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- =====================================================================
@@ -655,65 +948,6 @@
   </section>
 
   <!-- =====================================================================
-       ARTICLE READER MODAL (Includes In-Article AdSense Unit)
-       ===================================================================== -->
-  <div id="articleModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-void/90 backdrop-blur-md overflow-y-auto px-4 py-8">
-    <div class="max-w-3xl mx-auto rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 relative shadow-2xl">
-      <div class="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-borderSubtle">
-        <span id="modalCategoryBadge" class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">
-          Category
-        </span>
-        <button onclick="closeArticleModal()" aria-label="Close Article" class="px-3.5 py-1.5 rounded-xl bg-void border border-borderSubtle text-xs font-semibold text-crisp hover:border-volt transition">
-          Close &times;
-        </button>
-      </div>
-
-      <h2 id="modalArticleTitle" class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight">
-        Article Title
-      </h2>
-      <div id="modalArticleMeta" class="mt-2.5 text-xs font-mono text-mutedText flex flex-wrap gap-4">
-        <span>By Soham Das</span>
-        <span>&bull;</span>
-        <span id="modalReadTime">6 min read</span>
-      </div>
-
-      <div id="modalArticleIllustration" class="w-full h-56 sm:h-64 rounded-2xl mt-6 border border-borderSubtle overflow-hidden bg-void"></div>
-
-      <div id="modalArticleBody" class="mt-6 prose-cz">
-        <!-- Full Article Content -->
-      </div>
-
-      <!-- =====================================================================
-           GOOGLE ADSENSE PLACEMENT #2B: IN-ARTICLE NATIVE FLUID UNIT
-           Initialized only when modal becomes visible so availableWidth > 0
-           ===================================================================== -->
-      <div class="my-8 adsense-wrapper min-h-[130px] p-4">
-        <div class="adsense-slot-inner text-center">
-          <span class="text-[10px] font-mono uppercase tracking-widest text-mutedText/70 block mb-2">
-            Advertisement
-          </span>
-          <ins id="modalInArticleAd"
-               class="adsbygoogle"
-               style="display:block; text-align:center; width:100%; min-width:260px; min-height:95px;"
-               data-ad-layout="in-article"
-               data-ad-format="fluid"
-               data-ad-client="ca-pub-7375157596833993"
-               data-ad-slot="5555555555"></ins>
-        </div>
-      </div>
-
-      <div class="mt-6 pt-5 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-4">
-        <span class="text-xs text-mutedText">
-          Published by <strong class="text-crisp">CZ Studio</strong> &mdash; Soham Das
-        </span>
-        <button onclick="closeArticleModal()" class="px-5 py-2.5 rounded-xl bg-volt text-void font-bold text-xs sm:text-sm hover:bg-voltDark transition">
-          Back to All Guides
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
        FOOTER WITH MANDATORY ADSENSE COMPLIANCE & LEGAL LINKS (Flex-Wrap)
        ===================================================================== -->
   <footer class="border-t border-borderSubtle bg-surface/60">
@@ -728,7 +962,7 @@
             <span class="text-lg font-extrabold text-crisp">CZ Studio</span>
           </div>
           <p class="mt-3 text-sm text-mutedText leading-relaxed max-w-sm">
-            Independent web engineering, Core Web Vitals optimization, and responsive UI/UX publication authored by Soham Das. Engineered for fast edge deployment on Netlify.
+            Independent web engineering, Core Web Vitals optimization, and responsive UI/UX publication authored by Soham Das. Engineered for fast edge deployment.
           </p>
         </div>
 
@@ -761,7 +995,7 @@
 
       <div class="mt-10 pt-6 border-t border-borderSubtle flex flex-wrap justify-center sm:justify-between items-center gap-4 text-xs text-mutedText">
         <span>&copy; 2026 CZ Studio by Soham Das. All rights reserved.</span>
-        <span class="font-mono">Hosted on Netlify Edge &bull; AdSense Policy Ready</span>
+        <span class="font-mono">Edge CDN Optimized &bull; AdSense Policy Ready</span>
       </div>
     </div>
   </footer>
@@ -770,285 +1004,7 @@
        APPLICATION DATA & INTERACTIVE LOGIC
        ===================================================================== -->
   <script>
-    // Crisp Custom Inline SVG Diagrams (Zero External Image Dependencies)
-    const SVG_ILLUSTRATIONS = {
-      flexWrap: `
-        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-          <rect width="640" height="320" fill="#080A0F"/>
-          <g stroke="#1E2532" stroke-width="1">
-            <line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/>
-            <line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/>
-            <line x1="160" y1="0" x2="160" y2="320"/><line x1="320" y1="0" x2="320" y2="320"/><line x1="480" y1="0" x2="480" y2="320"/>
-          </g>
-          <line x1="320" y1="20" x2="320" y2="300" stroke="#C6FF3D" stroke-dasharray="6 6" stroke-width="1.5" opacity="0.65"/>
-          <rect x="75" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
-          <rect x="245" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
-          <rect x="415" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
-          <rect x="160" y="168" width="150" height="86" rx="14" fill="#161D2B" stroke="#94A3B8" stroke-width="1.5"/>
-          <rect x="330" y="168" width="150" height="86" rx="14" fill="#161D2B" stroke="#94A3B8" stroke-width="1.5"/>
-          <text x="320" y="294" fill="#C6FF3D" font-family="monospace" font-size="13" text-anchor="middle">justify-content: center; flex-wrap: wrap;</text>
-        </svg>`,
-      clsVitals: `
-        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-          <rect width="640" height="320" fill="#080A0F"/>
-          <rect x="90" y="38" width="460" height="92" rx="16" fill="#111622" stroke="#C6FF3D" stroke-dasharray="6 4" stroke-width="2"/>
-          <text x="320" y="80" fill="#C6FF3D" font-family="monospace" font-size="14" text-anchor="middle">RESERVED AD GEOMETRY (min-height: 90px)</text>
-          <text x="320" y="104" fill="#94A3B8" font-family="monospace" font-size="12" text-anchor="middle">CLS Score = 0.000 (Zero Layout Shift)</text>
-          <rect x="90" y="150" width="220" height="122" rx="14" fill="#141923" stroke="#1E2532"/>
-          <rect x="330" y="150" width="220" height="122" rx="14" fill="#141923" stroke="#1E2532"/>
-          <circle cx="130" cy="190" r="14" fill="#C6FF3D" opacity="0.85"/>
-          <rect x="158" y="180" width="120" height="10" rx="5" fill="#F4F6FA" opacity="0.8"/>
-          <rect x="158" y="198" width="85" height="8" rx="4" fill="#94A3B8" opacity="0.5"/>
-        </svg>`,
-      typography: `
-        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-          <rect width="640" height="320" fill="#080A0F"/>
-          <rect x="70" y="45" width="500" height="230" rx="20" fill="#0E121B" stroke="#1E2532" stroke-width="2"/>
-          <text x="110" y="125" fill="#F4F6FA" font-family="sans-serif" font-weight="800" font-size="44">Aa Bb Cc</text>
-          <text x="355" y="122" fill="#C6FF3D" font-family="monospace" font-size="16">18.4 : 1 Contrast</text>
-          <rect x="110" y="156" width="420" height="10" rx="5" fill="#94A3B8" opacity="0.6"/>
-          <rect x="110" y="180" width="360" height="10" rx="5" fill="#94A3B8" opacity="0.4"/>
-          <rect x="110" y="204" width="390" height="10" rx="5" fill="#94A3B8" opacity="0.4"/>
-        </svg>`,
-      netlifyEdge: `
-        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-          <rect width="640" height="320" fill="#080A0F"/>
-          <circle cx="320" cy="160" r="46" fill="#131924" stroke="#C6FF3D" stroke-width="2.5"/>
-          <text x="320" y="165" fill="#C6FF3D" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">EDGE CDN</text>
-          <circle cx="130" cy="85" r="26" fill="#131924" stroke="#94A3B8"/>
-          <circle cx="510" cy="85" r="26" fill="#131924" stroke="#94A3B8"/>
-          <circle cx="130" cy="235" r="26" fill="#131924" stroke="#94A3B8"/>
-          <circle cx="510" cy="235" r="26" fill="#131924" stroke="#94A3B8"/>
-          <line x1="154" y1="98" x2="278" y2="144" stroke="#C6FF3D" stroke-width="1.5"/>
-          <line x1="486" y1="98" x2="362" y2="144" stroke="#C6FF3D" stroke-width="1.5"/>
-          <line x1="154" y1="222" x2="278" y2="176" stroke="#C6FF3D" stroke-width="1.5"/>
-          <line x1="486" y1="222" x2="362" y2="176" stroke="#C6FF3D" stroke-width="1.5"/>
-        </svg>`,
-      mobileTouch: `
-        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-          <rect width="640" height="320" fill="#080A0F"/>
-          <rect x="235" y="24" width="170" height="272" rx="26" fill="#101520" stroke="#C6FF3D" stroke-width="2"/>
-          <rect x="255" y="62" width="130" height="44" rx="10" fill="#182030"/>
-          <rect x="255" y="120" width="130" height="44" rx="10" fill="#182030"/>
-          <rect x="255" y="178" width="130" height="44" rx="10" fill="#C6FF3D"/>
-          <text x="320" y="205" fill="#06070A" font-family="sans-serif" font-weight="bold" font-size="13" text-anchor="middle">48px Touch Target</text>
-        </svg>`,
-      adsenseUx: `
-        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-          <rect width="640" height="320" fill="#080A0F"/>
-          <rect x="95" y="42" width="450" height="236" rx="18" fill="#10141E" stroke="#1E2532" stroke-width="2"/>
-          <rect x="125" y="72" width="240" height="16" rx="8" fill="#F4F6FA" opacity="0.85"/>
-          <rect x="125" y="102" width="380" height="10" rx="5" fill="#94A3B8" opacity="0.5"/>
-          <rect x="125" y="132" width="390" height="64" rx="12" fill="#161D2B" stroke="#C6FF3D" stroke-width="1.5"/>
-          <text x="320" y="169" fill="#C6FF3D" font-family="monospace" font-size="13" text-anchor="middle">BALANCED IN-CONTENT AD UNIT</text>
-          <rect x="125" y="216" width="350" height="10" rx="5" fill="#94A3B8" opacity="0.5"/>
-        </svg>`
-    };
-
-    // Real, Original Technical Articles (Zero Placeholder Text)
-    const ARTICLES = [
-      {
-        id: 'flex-wrap-center-architecture',
-        title: 'Mastering Centered Flex-Wrap Layouts Without Horizontal Overflow',
-        category: 'Layout Systems',
-        readTime: '6 min read',
-        date: 'Updated Dec 2026',
-        excerpt: 'Why rigid CSS grids often clip on compact screens, and how combining flex-wrap with justify-content: center keeps every row balanced across mobile, tablet, and ultra-wide displays.',
-        svgKey: 'flexWrap',
-        content: `
-          <p>Responsive web design frequently breaks at intermediate viewport widths—such as 360px portrait smartphones or split-screen tablets—when card containers rely on fixed pixel widths or unguarded multi-column grids.</p>
-          <h3>The Center-Locked Flex-Wrap Pattern</h3>
-          <p>By pairing <code>display: flex</code>, <code>flex-wrap: wrap</code>, and <code>justify-content: center</code>, browser layout engines automatically compute how many cards fit comfortably on a row and center any remaining items on the final line.</p>
-          <ul>
-            <li><strong>Eliminates Orphan Alignment:</strong> Unlike left-aligned grids that leave empty gaps on the right side of incomplete rows, centered flex containers maintain visual symmetry.</li>
-            <li><strong>Zero Horizontal Scrollbars:</strong> Assigning percentage widths with <code>max-width: 100%</code> guarantees that no child card ever exceeds the viewport boundary.</li>
-            <li><strong>Predictable Touch Spacing:</strong> Using explicit <code>gap</code> values prevents adjacent buttons or links from colliding on touchscreens.</li>
-          </ul>
-          <h3>Production Implementation Checklist</h3>
-          <p>Always verify your layout at 320px, 375px, 768px, and 1440px widths, and apply <code>overflow-x: hidden</code> on the root container as a final defensive guardrail.</p>
-        `
-      },
-      {
-        id: 'zero-cls-adsense-containers',
-        title: 'Eliminating Cumulative Layout Shift (CLS) in Ad-Supported Web Apps',
-        category: 'Performance',
-        readTime: '7 min read',
-        date: 'Updated Dec 2026',
-        excerpt: 'Asynchronous display ads can push page text downward milliseconds before a user taps. Learn how explicit container geometry protects both Core Web Vitals and reader trust.',
-        svgKey: 'clsVitals',
-        content: `
-          <p>Cumulative Layout Shift (CLS) measures unexpected visual movement while a page loads. One of the most common causes of poor CLS scores on content websites is injecting asynchronous advertisement scripts without reserving vertical height beforehand.</p>
-          <h3>Reserving Explicit Slot Dimensions</h3>
-          <p>When you wrap an ad slot in a container with a defined <code>min-height</code> (for example, <code>min-height: 115px</code> for horizontal banners and <code>340px</code> for medium rectangles), the browser allocates that space during initial paint.</p>
-          <ul>
-            <li><strong>Better User Retention:</strong> Readers never lose their place mid-paragraph when external ad creatives finish rendering.</li>
-            <li><strong>Higher AdSense Policy Compliance:</strong> Preventing accidental clicks caused by shifting buttons protects your publisher account standing.</li>
-            <li><strong>Clear Visual Labeling:</strong> Adding a subtle <code>Advertisement</code> label above the unit clearly distinguishes sponsored placements from editorial articles.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'dark-mode-contrast-hierarchy',
-        title: 'Designing High-Contrast Dark Mode Surfaces That Reduce Eye Strain',
-        category: 'UI/UX Design',
-        readTime: '5 min read',
-        date: 'Updated Dec 2026',
-        excerpt: 'Pure black backgrounds paired with pure white text cause halation during long reading sessions. Discover how layered slate surfaces and crisp accents improve legibility.',
-        svgKey: 'typography',
-        content: `
-          <p>Great dark-mode interfaces avoid flat <code>#000000</code> voids in favor of subtle tonal elevation. Separating the canvas background (<code>#06070A</code>) from elevated cards (<code>#0E1117</code>) creates depth without relying on heavy drop shadows.</p>
-          <h3>Typography &amp; Contrast Ratios</h3>
-          <p>For long-form technical tutorials, body copy should maintain at least a 7:1 WCAG AAA contrast ratio while keeping line lengths between 60 and 75 characters for effortless scanning.</p>
-          <ul>
-            <li><strong>Intentional Accent Usage:</strong> Reserve high-energy accents like electric lime (<code>#C6FF3D</code>) strictly for primary actions, active states, and key metrics.</li>
-            <li><strong>Monospace Metadata:</strong> Pairing a geometric sans-serif font like Inter with JetBrains Mono for code tokens and timestamps improves information scannability.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'netlify-edge-optimization',
-        title: 'Deploying Single-File Static Websites to Netlify for Sub-50ms TTFB',
-        category: 'Performance',
-        readTime: '6 min read',
-        date: 'Updated Dec 2026',
-        excerpt: 'How consolidating critical CSS and interactive JavaScript into an edge-cached static HTML bundle eliminates network waterfall delays on mobile cellular connections.',
-        svgKey: 'netlifyEdge',
-        content: `
-          <p>Every external stylesheet or blocking JavaScript file adds a round-trip network request before the browser can render the first frame. On 4G mobile networks, three sequential round trips can delay First Contentful Paint by over 800 milliseconds.</p>
-          <h3>Why Single-File Edge Builds Excel</h3>
-          <p>Deploying a clean, self-contained <code>index.html</code> to Netlify distributes your entire application across global CDN edge nodes automatically.</p>
-          <ul>
-            <li><strong>Instantaneous Caching:</strong> Netlify serves static HTML with automatic Brotli compression and HTTP/3 multiplexing out of the box.</li>
-            <li><strong>Zero Build Fragility:</strong> Without heavy client-side hydration bundles, Interaction to Next Paint (INP) remains consistently under 45 milliseconds.</li>
-            <li><strong>Simple ads.txt Verification:</strong> Hosting <code>ads.txt</code> at your domain root alongside <code>index.html</code> ensures immediate crawler verification for Google AdSense.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'touch-target-ergonomics',
-        title: 'Mobile-First Touch Ergonomics: Sizing Buttons, Filters & Modals',
-        category: 'UI/UX Design',
-        readTime: '5 min read',
-        date: 'Updated Dec 2026',
-        excerpt: 'Desktop hover states do not exist on phones. Learn how 48px touch targets, generous padding, and accessible modal drawers create frustration-free mobile navigation.',
-        svgKey: 'mobileTouch',
-        content: `
-          <p>Over 65% of web traffic originates on handheld touchscreens, yet many interfaces still ship tightly packed navigation links that trigger mis-taps.</p>
-          <h3>Core Touch Ergonomic Rules</h3>
-          <ul>
-            <li><strong>Minimum 44px–48px Interactive Area:</strong> Every button, category filter pill, and footer policy link should include sufficient vertical and horizontal padding.</li>
-            <li><strong>Thumb-Zone Placement:</strong> Keep primary actions and modal close buttons easily reachable without requiring awkward two-handed stretches.</li>
-            <li><strong>Keyboard &amp; Screen Reader Parity:</strong> Use semantic <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, and <code>aria-label</code> attributes so assistive technologies navigate smoothly.</li>
-          </ul>
-        `
-      },
-      {
-        id: 'adsense-approval-content-architecture',
-        title: 'Structuring Publisher Websites for Google AdSense Approval & High RPM',
-        category: 'Monetization & SEO',
-        readTime: '8 min read',
-        date: 'Updated Dec 2026',
-        excerpt: 'A practical breakdown of the editorial depth, mandatory policy pages, navigation clarity, and balanced ad density required to pass Google AdSense site review.',
-        svgKey: 'adsenseUx',
-        content: `
-          <p>Google AdSense reviewers evaluate whether a website provides genuine, original value to visitors before enabling ad serving. Sites filled with placeholder text, broken links, or missing legal disclosures are routinely declined.</p>
-          <h3>Essential Pillars of an AdSense-Ready Site</h3>
-          <ul>
-            <li><strong>Substantial Original Content:</strong> Publish thorough, well-structured articles written for real human readers rather than thin auto-generated snippets.</li>
-            <li><strong>Accessible Policy Pages:</strong> Include clear, easy-to-find links to your <em>Privacy Policy</em> (disclosing Google cookies), <em>About</em> page, <em>Terms of Service</em>, and <em>Contact</em> details.</li>
-            <li><strong>Balanced Ad-to-Content Ratio:</strong> Place responsive ad units naturally between sections—such as below the hero banner, inside article feeds, and beside interactive tools—so content always remains the primary focus.</li>
-          </ul>
-        `
-      }
-    ];
-
-    // =========================================================================
-    // GOOGLE ADSENSE CONFIGURATION (Replace with your real Ad Unit Slot IDs)
-    // Create units in AdSense -> Ads -> By ad unit -> Display / In-feed / In-article
-    // =========================================================================
-    const ADSENSE_CONFIG = {
-      publisherId: 'ca-pub-7375157596833993',
-      slots: {
-        leaderboard: '1111111111', // Replace with real Display Ad slot ID
-        inFeed: '2222222222',      // Replace with real In-feed Ad slot ID
-        rectangle: '3333333333',   // Replace with real Medium Rectangle slot ID
-        multiplex: '4444444444',   // Replace with real Multiplex Ad slot ID
-        inArticle: '5555555555'    // Replace with real In-article Ad slot ID
-      },
-      // Set to false once you replace the placeholder slot IDs above with real ones
-      hideUnfilledPlaceholders: true
-    };
-
-    // Render Article Cards + In-Feed AdSense Slot
-    function renderArticles(category = 'all') {
-      const grid = document.getElementById('articlesGrid');
-      const filtered = category === 'all'
-        ? ARTICLES
-        : ARTICLES.filter(article => article.category === category);
-
-      let html = '';
-
-      filtered.forEach((article, index) => {
-        html += `
-          <article class="w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
-            <div>
-              <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
-                ${SVG_ILLUSTRATIONS[article.svgKey]}
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
-                  ${article.category}
-                </span>
-              </div>
-
-              <div class="p-5 sm:p-6">
-                <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
-                  <span>${article.date}</span>
-                  <span>&bull;</span>
-                  <span>${article.readTime}</span>
-                </div>
-                <h3 class="text-lg font-bold text-crisp leading-snug">
-                  ${article.title}
-                </h3>
-                <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
-                  ${article.excerpt}
-                </p>
-              </div>
-            </div>
-
-            <div class="px-5 sm:px-6 pb-5 pt-2">
-              <button onclick="openArticleModal('${article.id}')" class="w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
-                Read Full Engineering Guide &rarr;
-              </button>
-            </div>
-          </article>
-        `;
-
-        // Insert In-Feed AdSense Slot after the 3rd card when viewing all guides
-        if (category === 'all' && index === 2) {
-          html += `
-            <div class="w-full my-2">
-              <div class="adsense-wrapper min-h-[120px] p-4">
-                <div class="adsense-slot-inner max-w-4xl mx-auto text-center">
-                  <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-2">
-                    Advertisement
-                  </span>
-                  <ins class="adsbygoogle"
-                       style="display:block; width:100%; min-width:260px; min-height:90px;"
-                       data-ad-format="fluid"
-                       data-ad-layout-key="-fb+5w+4e-db+86"
-                       data-ad-client="ca-pub-7375157596833993"
-                       data-ad-slot="2222222222"></ins>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      });
-
-      grid.innerHTML = html;
-      requestAnimationFrame(initVisibleAdSenseSlots);
-    }
-
-    // Filter Buttons Active State Handler
+    // Filter Static Article Summary Cards by Category
     function filterArticles(category) {
       document.querySelectorAll('.filter-btn').forEach(btn => {
         if (btn.dataset.cat === category) {
@@ -1059,49 +1015,14 @@
           btn.classList.add('bg-surface', 'text-mutedText', 'border', 'border-borderSubtle');
         }
       });
-      renderArticles(category);
-    }
 
-    // Article Reader Modal Controls
-    function openArticleModal(articleId) {
-      const article = ARTICLES.find(a => a.id === articleId);
-      if (!article) return;
-
-      document.getElementById('modalCategoryBadge').textContent = article.category;
-      document.getElementById('modalArticleTitle').textContent = article.title;
-      document.getElementById('modalReadTime').textContent = `${article.readTime} • ${article.date}`;
-      document.getElementById('modalArticleIllustration').innerHTML = SVG_ILLUSTRATIONS[article.svgKey];
-      document.getElementById('modalArticleBody').innerHTML = article.content;
-
-      const modal = document.getElementById('articleModal');
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-
-      // Initialize modal in-article AdSense slot only after modal becomes visible (availableWidth > 0)
-      requestAnimationFrame(() => {
-        const modalAd = document.getElementById('modalInArticleAd');
-        if (modalAd) {
-          const wrapper = modalAd.closest('.adsense-wrapper');
-          modalAd.setAttribute('data-ad-slot', ADSENSE_CONFIG.slots.inArticle);
-          const isPlaceholder = /^([1-5])\1{9}$/.test(ADSENSE_CONFIG.slots.inArticle);
-          if (ADSENSE_CONFIG.hideUnfilledPlaceholders && isPlaceholder && wrapper) {
-            wrapper.classList.add('ad-collapsed');
-            return;
-          }
-          if (!modalAd.dataset.adsbygoogleStatus && modalAd.offsetWidth > 0) {
-            try {
-              (window.adsbygoogle = window.adsbygoogle || []).push({});
-            } catch (e) {
-              console.warn('Modal AdSense init deferred:', e);
-            }
-          }
+      document.querySelectorAll('.article-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
         }
       });
-    }
-
-    function closeArticleModal() {
-      document.getElementById('articleModal').classList.add('hidden');
-      document.body.style.overflow = '';
     }
 
     // Interactive Flex-Wrap Sandbox Logic
@@ -1182,11 +1103,11 @@
       privacy: `
         <span class="text-xs font-mono uppercase tracking-widest text-volt">Legal &amp; Data Protection</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Privacy Policy &amp; Google AdSense Cookie Disclosure</h2>
-        <p>Last Updated: December 2026. At <strong>CZ Studio</strong>, accessible from our Netlify production domain, the privacy of our visitors is a primary priority. This Privacy Policy outlines the types of information collected and how it is used.</p>
+        <p>Last Updated: December 2026. At <strong>CZ Studio</strong>, the privacy of our visitors is a primary priority. This Privacy Policy outlines the types of information collected and how it is used.</p>
         <h3>Google AdSense &amp; DoubleClick DART Cookies</h3>
         <p>Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to CZ Studio and other websites on the internet. Visitors may choose to decline the use of DART cookies by visiting the Google Ad and Content Network Privacy Policy at <code>https://policies.google.com/technologies/ads</code>.</p>
         <h3>Log Files &amp; Analytics</h3>
-        <p>CZ Studio follows standard hosting log procedures via Netlify edge infrastructure. These logs record internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date/time stamps, and referring pages for security and aggregate traffic analysis. This data is not linked to personally identifiable information.</p>
+        <p>CZ Studio follows standard edge hosting log procedures. These logs record internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date/time stamps, and referring pages for security and aggregate traffic analysis. This data is not linked to personally identifiable information.</p>
         <h3>Your Consent</h3>
         <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
       `,
@@ -1202,7 +1123,7 @@
         <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Editorial &amp; Advertising Disclaimer</h2>
         <p>All technical tutorials, performance benchmarks, and Core Web Vitals estimators provided on <strong>CZ Studio</strong> are published in good faith for educational and informational purposes.</p>
         <h3>Sponsored Advertisements</h3>
-        <p>To keep all engineering guides and interactive tools free for readers, CZ Studio displays third-party advertisements served via Google AdSense (Publisher ID: <code>ca-pub-7375157596833993</code>). Advertisement containers are clearly labeled as <em>Advertisement</em> and are visually separated from editorial content.</p>
+        <p>To keep all engineering guides and interactive tools free for readers, CZ Studio partners with Google AdSense (Publisher ID: <code>ca-pub-7375157596833993</code>). Advertisements are clearly separated from editorial content.</p>
       `,
       contact: `
         <span class="text-xs font-mono uppercase tracking-widest text-volt">Get in Touch</span>
@@ -1243,63 +1164,10 @@
       event.target.reset();
     }
 
-    // Close Modal on Escape Key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeArticleModal();
-    });
-
-    // Safely initialize visible AdSense slots only after layout widths are computed (> 0px)
-    // and automatically collapse any slot that Google marks as data-ad-status="unfilled"
-    function initVisibleAdSenseSlots() {
-      const slotMap = [
-        ADSENSE_CONFIG.slots.leaderboard,
-        ADSENSE_CONFIG.slots.inFeed,
-        ADSENSE_CONFIG.slots.rectangle,
-        ADSENSE_CONFIG.slots.multiplex
-      ];
-
-      const adSlots = document.querySelectorAll('ins.adsbygoogle');
-      adSlots.forEach((slot, idx) => {
-        const wrapper = slot.closest('.adsense-wrapper');
-
-        if (slot.id === 'modalInArticleAd') {
-          slot.setAttribute('data-ad-slot', ADSENSE_CONFIG.slots.inArticle);
-        } else if (slotMap[idx]) {
-          slot.setAttribute('data-ad-slot', slotMap[idx]);
-        }
-
-        const isPlaceholder = /^([1-5])\1{9}$/.test(slot.getAttribute('data-ad-slot') || '');
-        if (ADSENSE_CONFIG.hideUnfilledPlaceholders && isPlaceholder && wrapper) {
-          wrapper.classList.add('ad-collapsed');
-          return;
-        }
-
-        const observer = new MutationObserver(() => {
-          if (slot.getAttribute('data-ad-status') === 'unfilled' && wrapper) {
-            wrapper.classList.add('ad-collapsed');
-          }
-        });
-        observer.observe(slot, { attributes: true, attributeFilter: ['data-ad-status'] });
-
-        if (!slot.dataset.adsbygoogleStatus && slot.offsetParent !== null && slot.offsetWidth > 0) {
-          try {
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-          } catch (err) {
-            console.warn('AdSense slot skipped:', err);
-          }
-        }
-      });
-    }
-
     // Initialize Application on Load
     window.addEventListener('DOMContentLoaded', () => {
-      renderArticles('all');
       updateVitalsCalc();
       renderSandboxCards();
-    });
-
-    window.addEventListener('load', () => {
-      requestAnimationFrame(initVisibleAdSenseSlots);
     });
   </script>
 </body>
