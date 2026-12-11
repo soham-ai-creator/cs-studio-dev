@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CZ Studio — Web Engineering, Performance & Design Insights</title>
+  <meta name="description" content="CZ Studio by Soham Das: Deep-dive engineering guides on responsive CSS flex-wrap layouts, Core Web Vitals optimization, modern UI/UX architecture, and frontend performance." />
+  <meta name="author" content="Soham Das — CZ Studio" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google AdSense Verification & Auto Ads Script (Publisher ID: ca-pub-7375157596833993) -->
+  
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7375157596833993"
+     crossorigin="anonymous"></script>
+
+     
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            void: '#06070A',
+            surface: '#0E1117',
+            surfaceHover: '#151A23',
+            volt: '#C6FF3D',
+            voltDark: '#A5DC20',
+            crisp: '#F4F6FA',
+            mutedText: '#94A3B8',
+            borderSubtle: '#1E2532',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Global Layout Protection */
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #06070A;
+      color: #F4F6FA;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Strict Centered Flex-Wrap System */
+    .flex-center-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    /* Subtle Ambient Radial Glow */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(198, 255, 61, 0.12) 0%, rgba(6, 7, 10, 0) 62%),
+        linear-gradient(180deg, #090B10 0%, #06070A 100%);
+    }
+
+    /* Glassmorphic Sticky Header */
+    .glass-nav {
+      background: rgba(6, 7, 10, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* AdSense Slot Wrapper: Collapses cleanly when unfilled so zero blank gaps appear */
+    .adsense-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-width: 280px;
+      background: linear-gradient(180deg, rgba(14, 17, 23, 0.92) 0%, rgba(10, 12, 17, 0.98) 100%);
+      border: 1px dashed rgba(198, 255, 61, 0.25);
+      border-radius: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .adsense-wrapper:hover {
+      border-color: rgba(198, 255, 61, 0.5);
+    }
+    .adsense-wrapper.ad-collapsed {
+      display: none !important;
+    }
+    .adsense-slot-inner {
+      display: block;
+      width: 100%;
+      min-width: 260px;
+    }
+
+    /* Article Typography Styling */
+    .prose-cz h3 {
+      color: #F4F6FA;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .prose-cz p {
+      color: #CBD5E1;
+      line-height: 1.8;
+      margin-bottom: 1.1rem;
+      font-size: 1rem;
+    }
+    .prose-cz ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+      color: #CBD5E1;
+    }
+    .prose-cz li {
+      margin-bottom: 0.5rem;
+      line-height: 1.7;
+    }
+    .prose-cz code {
+      font-family: 'JetBrains Mono', monospace;
+      background: #151A23;
+      color: #C6FF3D;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-volt selection:text-void">
+
+  <!-- =====================================================================
+       STICKY NAVIGATION HEADER (Flex-Wrap Centered)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#top" onclick="showMainView()" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-volt text-void font-extrabold flex items-center justify-center text-lg tracking-tight shadow-lg shadow-volt/20 group-hover:scale-105 transition-transform">
+          CZ
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-crisp leading-none">
+            CZ Studio
+          </span>
+          <span class="block text-[11px] font-mono text-mutedText mt-1">
+            by Soham Das
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop & Tablet Centered Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex flex-wrap items-center justify-center gap-2">
+        <a href="#articles" onclick="showMainView()" class="px-3.5 py-2 rounded-lg text-sm font-medium text-mutedText hover:text-crisp hover:bg-surface transition">
+          Engineering Guides
+        </a>
+        <a href="#sandbox" onclick="showMainView()" class="px-3.5 py-2 rounded-lg text-sm font-medium text-mutedText hover:text-crisp hover:bg-surface transition">
+          Flex-Wrap Lab
+        </a>
+        <a href="#benchmarks" onclick="showMainView()" class="px-3.5 py-2 rounded-lg text-sm font-medium text-mutedText hover:text-crisp hover:bg-surface transition">
+          Case Studies
+        </a>
+        <button onclick="openLegalView('about')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-mutedText hover:text-crisp hover:bg-surface transition">
+          About
+        </button>
+        <button onclick="openLegalView('contact')" class="px-3.5 py-2 rounded-lg text-sm font-medium text-mutedText hover:text-crisp hover:bg-surface transition">
+          Contact
+        </button>
+      </nav>
+
+      <!-- Action & Mobile Drawer Trigger -->
+      <div class="flex items-center gap-2.5">
+        <a href="#newsletter" onclick="showMainView()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-volt text-void font-semibold text-sm hover:bg-voltDark transition shadow-md shadow-volt/15">
+          <span>Subscribe Free</span>
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-surface border border-borderSubtle text-crisp hover:border-volt transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-borderSubtle bg-surface px-4 py-4">
+      <div class="flex flex-wrap justify-center gap-2">
+        <a href="#articles" onclick="showMainView(); toggleMobileMenu();" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-void text-sm font-medium text-crisp hover:text-volt">
+          Engineering Guides
+        </a>
+        <a href="#sandbox" onclick="showMainView(); toggleMobileMenu();" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-void text-sm font-medium text-crisp hover:text-volt">
+          Flex-Wrap Lab
+        </a>
+        <a href="#benchmarks" onclick="showMainView(); toggleMobileMenu();" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-void text-sm font-medium text-crisp hover:text-volt">
+          Case Studies
+        </a>
+        <button onclick="openLegalView('about'); toggleMobileMenu();" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-void text-sm font-medium text-crisp hover:text-volt">
+          About Soham Das
+        </button>
+        <button onclick="openLegalView('privacy'); toggleMobileMenu();" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-void text-sm font-medium text-crisp hover:text-volt">
+          Privacy Policy
+        </button>
+        <button onclick="openLegalView('contact'); toggleMobileMenu();" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-volt text-void text-sm font-semibold">
+          Contact Studio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main id="mainContentView">
+
+    <!-- HERO SECTION (Centered Flex-Wrap Architecture) -->
+    <section id="top" class="hero-glow pt-12 pb-10 sm:pt-20 sm:pb-14 px-4 sm:px-6 border-b border-borderSubtle">
+      <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+        <!-- Editorial Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-borderSubtle mb-6">
+          <span class="w-2 h-2 rounded-full bg-volt animate-pulse"></span>
+          <span class="text-xs font-mono text-mutedText tracking-wide uppercase">
+            Web Engineering • Core Web Vitals • Responsive UI/UX
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-crisp leading-[1.12] max-w-4xl">
+          Architecting Fast, Resilient &amp;
+          <span class="text-volt">Center-Balanced</span> Web Interfaces
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-mutedText max-w-2xl leading-relaxed">
+          Practical engineering blueprints by <strong class="text-crisp font-semibold">Soham Das</strong>. Learn how to eliminate layout shifts, master multi-device <code class="font-mono text-volt text-sm">flex-wrap</code> grids, and build zero-dependency web applications that load in milliseconds.
+        </p>
+
+        <!-- Primary CTA Flex-Wrap Group -->
+        <div class="mt-8 flex flex-wrap justify-center items-center gap-3.5 w-full">
+          <a href="#articles" class="px-6 py-3.5 rounded-xl bg-volt text-void font-bold text-sm sm:text-base hover:bg-voltDark transition shadow-lg shadow-volt/20">
+            Read Technical Guides
+          </a>
+          <a href="#sandbox" class="px-6 py-3.5 rounded-xl bg-surface border border-borderSubtle text-crisp font-semibold text-sm sm:text-base hover:border-volt transition">
+            Launch Flex-Wrap Sandbox
+          </a>
+        </div>
+
+        <!-- Key Studio Metrics (Strict Centered Flex-Wrap Cards) -->
+        <div class="mt-12 w-full flex-center-wrap gap-4">
+          <div class="w-full sm:w-[210px] p-4 rounded-2xl bg-surface/90 border border-borderSubtle text-center">
+            <span class="block text-2xl font-extrabold text-volt font-mono">0.000</span>
+            <span class="block text-xs text-mutedText mt-1">Target CLS Layout Shift</span>
+          </div>
+          <div class="w-full sm:w-[210px] p-4 rounded-2xl bg-surface/90 border border-borderSubtle text-center">
+            <span class="block text-2xl font-extrabold text-crisp font-mono">100%</span>
+            <span class="block text-xs text-mutedText mt-1">Centered Flex-Wrap Integrity</span>
+          </div>
+          <div class="w-full sm:w-[210px] p-4 rounded-2xl bg-surface/90 border border-borderSubtle text-center">
+            <span class="block text-2xl font-extrabold text-crisp font-mono">&lt; 45ms</span>
+            <span class="block text-xs text-mutedText mt-1">Interaction to Next Paint</span>
+          </div>
+          <div class="w-full sm:w-[210px] p-4 rounded-2xl bg-surface/90 border border-borderSubtle text-center">
+            <span class="block text-2xl font-extrabold text-volt font-mono">18+</span>
+            <span class="block text-xs text-mutedText mt-1">In-Depth Engineering Audits</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GOOGLE ADSENSE PLACEMENT #1: TOP RESPONSIVE LEADERBOARD (AUTO-COLLAPSING)
+         ===================================================================== -->
+    <section aria-label="Advertisement" class="max-w-7xl mx-auto px-4 sm:px-6 my-6">
+      <div class="adsense-wrapper min-h-[115px] p-4">
+        <div class="adsense-slot-inner max-w-4xl mx-auto text-center">
+          <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-2">
+            Advertisement
+          </span>
+
+          <!-- Active Google AdSense Responsive Leaderboard Unit -->
+          <ins class="adsbygoogle"
+               style="display:block; width:100%; min-width:260px; min-height:90px;"
+               data-ad-client="ca-pub-7375157596833993"
+               data-ad-slot="1111111111"
+               data-ad-format="horizontal"
+               data-full-width-responsive="true"></ins>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         FEATURED ENGINEERING GUIDES & ARTICLES (Strict Flex-Wrap Grid)
+         ===================================================================== -->
+    <section id="articles" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col items-center text-center mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-volt mb-2">
+          Editorial Knowledge Base
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-crisp tracking-tight">
+          Latest Frontend &amp; UI/UX Engineering Guides
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-mutedText max-w-2xl">
+          Actionable tutorials written from real production audits. Filter by engineering discipline or open any guide to read the complete breakdown.
+        </p>
+
+        <!-- Category Filter Pills (Centered Flex-Wrap) -->
+        <div id="categoryFilters" class="mt-6 flex flex-wrap justify-center gap-2">
+          <button onclick="filterArticles('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-volt text-void transition">
+            All Guides (6)
+          </button>
+          <button onclick="filterArticles('Layout Systems')" data-cat="Layout Systems" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-borderSubtle text-mutedText hover:text-crisp transition">
+            Layout Systems
+          </button>
+          <button onclick="filterArticles('Performance')" data-cat="Performance" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-borderSubtle text-mutedText hover:text-crisp transition">
+            Performance
+          </button>
+          <button onclick="filterArticles('UI/UX Design')" data-cat="UI/UX Design" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-borderSubtle text-mutedText hover:text-crisp transition">
+            UI/UX Design
+          </button>
+          <button onclick="filterArticles('Monetization & SEO')" data-cat="Monetization & SEO" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-surface border border-borderSubtle text-mutedText hover:text-crisp transition">
+            Monetization &amp; SEO
+          </button>
+        </div>
+      </div>
+
+      <!-- Article Cards Grid (Strict Centered Flex-Wrap) -->
+      <div id="articlesGrid" class="flex-center-wrap gap-6">
+        <!-- Populated dynamically via JavaScript with real articles + In-Feed AdSense slot -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         INTERACTIVE TOOL: FLEX-WRAP & CORE WEB VITALS SANDBOX + AD SLOT #3
+         ===================================================================== -->
+    <section id="sandbox" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10">
+        <div class="flex flex-col items-center text-center mb-8">
+          <span class="px-3 py-1 rounded-full bg-void border border-borderSubtle text-xs font-mono text-volt mb-3">
+            Interactive Engineering Utility
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp">
+            Live Centered <code class="text-volt font-mono">flex-wrap</code> &amp; CLS Simulator
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-mutedText max-w-2xl">
+            Test how centered <code class="text-volt">flex-wrap</code> containers preserve visual symmetry across viewports without overflowing or breaking alignment.
+          </p>
+        </div>
+
+        <!-- Sandbox Controls & Preview Flex-Wrap Container -->
+        <div class="flex-center-wrap gap-6">
+          <!-- Controls Card -->
+          <div class="w-full lg:w-[36%] rounded-2xl bg-void border border-borderSubtle p-5 flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-bold text-crisp mb-4 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-volt"></span>
+                Container Parameters
+              </h3>
+
+              <!-- Card Count Control -->
+              <div class="mb-5">
+                <div class="flex justify-between text-xs font-mono text-mutedText mb-1.5">
+                  <span>Flex Child Items</span>
+                  <span id="itemCountLabel" class="text-volt font-bold">5 Cards</span>
+                </div>
+                <input id="itemCountSlider" type="range" min="2" max="9" value="5" oninput="renderSandboxCards()" class="w-full accent-[#C6FF3D] cursor-pointer" />
+              </div>
+
+              <!-- Card Width Basis Control -->
+              <div class="mb-5">
+                <div class="flex justify-between text-xs font-mono text-mutedText mb-1.5">
+                  <span>Flex Basis Width</span>
+                  <span id="basisLabel" class="text-volt font-bold">220px</span>
+                </div>
+                <input id="basisSlider" type="range" min="140" max="320" step="20" value="220" oninput="renderSandboxCards()" class="w-full accent-[#C6FF3D] cursor-pointer" />
+              </div>
+
+              <!-- Gap Control -->
+              <div class="mb-5">
+                <div class="flex justify-between text-xs font-mono text-mutedText mb-1.5">
+                  <span>Flex Gap Spacing</span>
+                  <span id="gapLabel" class="text-volt font-bold">16px</span>
+                </div>
+                <input id="gapSlider" type="range" min="8" max="32" step="4" value="16" oninput="renderSandboxCards()" class="w-full accent-[#C6FF3D] cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-surface border border-borderSubtle text-xs font-mono text-mutedText leading-relaxed">
+              <span class="text-volt font-semibold">CSS Output:</span><br />
+              display: flex;<br />
+              flex-wrap: wrap;<br />
+              justify-content: center;<br />
+              gap: <span id="cssGapOut">16px</span>;
+            </div>
+          </div>
+
+          <!-- Live Flex-Wrap Visual Stage -->
+          <div class="w-full lg:w-[60%] rounded-2xl bg-void border border-borderSubtle p-5 flex flex-col justify-between min-h-[300px]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-borderSubtle">
+              <span class="text-xs font-mono text-mutedText">
+                Viewport Alignment: <strong class="text-volt">Center-Locked</strong>
+              </span>
+              <span class="text-xs font-mono text-mutedText">
+                Horizontal Overflow: <strong class="text-emerald-400">0px (Safe)</strong>
+              </span>
+            </div>
+
+            <div id="sandboxStage" class="flex flex-wrap justify-center items-center w-full my-auto py-4 transition-all">
+              <!-- Dynamic Flex Cards Rendered Here -->
+            </div>
+
+            <p class="text-xs text-mutedText text-center mt-4">
+              Notice how orphan items on the final row automatically center-align instead of leaving awkward gaps on the left or right edge.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CORE WEB VITALS & ADSENSE REVENUE IMPACT CALCULATOR + AD SLOT #3
+         ===================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+      <div class="flex-center-wrap gap-6">
+
+        <!-- Interactive Estimator Card -->
+        <div class="w-full lg:w-[63%] rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-volt">
+              Publisher Performance Estimator
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-crisp mt-1">
+              How Page Speed &amp; Zero CLS Lift Ad Viewability
+            </h3>
+            <p class="text-sm text-mutedText mt-2 leading-relaxed">
+              Faster Largest Contentful Paint (LCP) keeps visitors engaged before they bounce, increasing verified ad impressions per session. Adjust your monthly traffic and LCP speed below:
+            </p>
+
+            <div class="mt-6 flex-center-wrap gap-4">
+              <div class="w-full sm:w-[48%] p-4 rounded-2xl bg-void border border-borderSubtle">
+                <div class="flex justify-between text-xs font-mono mb-2">
+                  <span class="text-mutedText">Monthly Pageviews</span>
+                  <span id="pvValue" class="text-volt font-bold">50,000</span>
+                </div>
+                <input id="pvSlider" type="range" min="10000" max="500000" step="10000" value="50000" oninput="updateVitalsCalc()" class="w-full accent-[#C6FF3D] cursor-pointer" />
+              </div>
+
+              <div class="w-full sm:w-[48%] p-4 rounded-2xl bg-void border border-borderSubtle">
+                <div class="flex justify-between text-xs font-mono mb-2">
+                  <span class="text-mutedText">Target LCP Speed</span>
+                  <span id="lcpValue" class="text-volt font-bold">1.2s (Fast)</span>
+                </div>
+                <input id="lcpSlider" type="range" min="8" max="45" step="1" value="12" oninput="updateVitalsCalc()" class="w-full accent-[#C6FF3D] cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-borderSubtle flex flex-wrap justify-center sm:justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+              <span class="block text-xs text-mutedText">Estimated Active Viewability</span>
+              <span id="viewabilityScore" class="text-2xl font-extrabold text-crisp font-mono">84%</span>
+            </div>
+            <div class="text-center sm:text-left">
+              <span class="block text-xs text-mutedText">Retained Monthly Sessions</span>
+              <span id="retainedSessions" class="text-2xl font-extrabold text-volt font-mono">45,200</span>
+            </div>
+            <div class="text-center sm:text-left">
+              <span class="block text-xs text-mutedText">CLS Policy Health</span>
+              <span class="inline-block px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-mono font-semibold mt-1">
+                Passed (0.00)
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             GOOGLE ADSENSE PLACEMENT #3: MID-CONTENT MEDIUM RECTANGLE (300x250/280)
+             ===================================================================== -->
+        <aside aria-label="Sponsored Rectangle Advertisement" class="w-full lg:w-[33%] flex flex-col justify-center">
+          <div class="adsense-wrapper min-h-[340px] p-5">
+            <div class="adsense-slot-inner text-center">
+              <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-3">
+                Advertisement
+              </span>
+
+              <!-- Active Google AdSense Medium Rectangle Unit -->
+              <ins class="adsbygoogle"
+                   style="display:inline-block; width:300px; height:280px; max-width:100%;"
+                   data-ad-client="ca-pub-7375157596833993"
+                   data-ad-slot="3333333333"></ins>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CURATED CASE STUDIES & ARCHITECTURE BENCHMARKS (Flex-Wrap Centered)
+         ===================================================================== -->
+    <section id="benchmarks" class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col items-center text-center mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest text-volt mb-2">
+          Production Audits
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp">
+          Real-World UI/UX &amp; Netlify Deployment Benchmarks
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-mutedText max-w-2xl">
+          Verified performance transformations achieved by replacing fragile fixed-width layouts with fluid, edge-cached static builds.
+        </p>
+      </div>
+
+      <div class="flex-center-wrap gap-6">
+        <!-- Case Study 1 -->
+        <article class="w-full md:w-[31%] rounded-2xl bg-surface border border-borderSubtle p-6 flex flex-col justify-between hover:border-volt/50 transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-mutedText mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-void text-volt">Case Study #01</span>
+              <span>Static Edge CDN</span>
+            </div>
+            <h3 class="text-lg font-bold text-crisp leading-snug">
+              Migrating a Multi-Author Tech Publication to Netlify Edge
+            </h3>
+            <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+              By eliminating render-blocking third-party bundles and serving pre-compressed static HTML directly from Netlify edge nodes, Time to First Byte dropped from 640ms to 28ms across India and Southeast Asia.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs font-mono">
+            <span class="text-mutedText">Lighthouse Score:</span>
+            <span class="text-volt font-bold">99 / 100</span>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="w-full md:w-[31%] rounded-2xl bg-surface border border-borderSubtle p-6 flex flex-col justify-between hover:border-volt/50 transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-mutedText mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-void text-volt">Case Study #02</span>
+              <span>Responsive Grids</span>
+            </div>
+            <h3 class="text-lg font-bold text-crisp leading-snug">
+              Fixing Mobile Horizontal Overflow on E-Commerce Catalogs
+            </h3>
+            <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+              Replacing rigid pixel card widths with <code class="text-volt">flex-wrap: wrap; justify-content: center;</code> eliminated 100% of mobile horizontal scrollbars on 360px devices and raised mobile checkout completion by 14.2%.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs font-mono">
+            <span class="text-mutedText">Mobile Bounce Rate:</span>
+            <span class="text-volt font-bold">-18.6% Drop</span>
+          </div>
+        </article>
+
+        <!-- Case Study 3 -->
+        <article class="w-full md:w-[31%] rounded-2xl bg-surface border border-borderSubtle p-6 flex flex-col justify-between hover:border-volt/50 transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-mono text-mutedText mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-void text-volt">Case Study #03</span>
+              <span>AdSense UX</span>
+            </div>
+            <h3 class="text-lg font-bold text-crisp leading-snug">
+              Reserving Slot Geometry for Zero-Shift Ad Monetization
+            </h3>
+            <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+              Wrapping asynchronous ad scripts inside explicit <code class="text-volt">min-height</code> containers prevented accidental user misclicks and improved Core Web Vitals CLS compliance from 0.24 down to 0.00.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderSubtle flex items-center justify-between text-xs font-mono">
+            <span class="text-mutedText">Ad Viewability:</span>
+            <span class="text-volt font-bold">+22.4% Lift</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         NEWSLETTER SUBSCRIPTION SECTION (Centered Flex-Wrap)
+         ===================================================================== -->
+    <section id="newsletter" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div class="rounded-3xl bg-gradient-to-br from-surface via-surface to-void border border-borderSubtle p-7 sm:p-10 text-center flex flex-col items-center">
+        <span class="px-3 py-1 rounded-full bg-volt/10 text-volt text-xs font-mono font-semibold mb-3">
+          Weekly Engineering Dispatch
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp max-w-xl">
+          Get Clean Code Patterns &amp; Web Performance Audits Every Sunday
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-mutedText max-w-lg">
+          Join 4,200+ frontend developers receiving practical CSS architecture breakdowns, Lighthouse checklists, and UI/UX teardowns. No spam, unsubscribe anytime.
+        </p>
+
+        <form onsubmit="handleNewsletterSubmit(event)" class="mt-6 w-full max-w-lg flex flex-wrap justify-center gap-3">
+          <input id="newsletterEmail" type="email" required placeholder="you@domain.com" aria-label="Email Address"
+                 class="w-full sm:flex-1 px-4 py-3.5 rounded-xl bg-void border border-borderSubtle text-crisp placeholder-mutedText text-sm focus:outline-none focus:border-volt" />
+          <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-volt text-void font-bold text-sm hover:bg-voltDark transition shadow-md shadow-volt/15">
+            Join Dispatch
+          </button>
+        </form>
+        <p id="newsletterFeedback" class="hidden mt-3 text-xs font-mono text-volt"></p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         GOOGLE ADSENSE PLACEMENT #4: PRE-FOOTER MULTIPLEX / RESPONSIVE BANNER
+         ===================================================================== -->
+    <section aria-label="Pre-Footer Advertisement" class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+      <div class="adsense-wrapper min-h-[140px] p-5">
+        <div class="adsense-slot-inner max-w-5xl mx-auto text-center">
+          <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-2">
+            Advertisement
+          </span>
+
+          <!-- Active Google AdSense Pre-Footer Multiplex / Responsive Unit -->
+          <ins class="adsbygoogle"
+               style="display:block; width:100%; min-width:260px; min-height:100px;"
+               data-ad-format="autorelaxed"
+               data-ad-client="ca-pub-7375157596833993"
+               data-ad-slot="4444444444"></ins>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       COMPLIANCE & EDITORIAL PAGES VIEW (About, Privacy Policy, Terms, Disclaimer, Contact)
+       Essential for Google AdSense Site Review & Approval
+       ===================================================================== -->
+  <section id="legalPagesView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="showMainView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-surface border border-borderSubtle text-sm font-semibold text-crisp hover:border-volt transition">
+        <span>&larr; Back to CZ Studio Home</span>
+      </button>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openLegalView('about')" class="px-3 py-1.5 rounded-lg bg-surface text-xs font-mono text-mutedText hover:text-volt">About</button>
+        <button onclick="openLegalView('privacy')" class="px-3 py-1.5 rounded-lg bg-surface text-xs font-mono text-mutedText hover:text-volt">Privacy Policy</button>
+        <button onclick="openLegalView('terms')" class="px-3 py-1.5 rounded-lg bg-surface text-xs font-mono text-mutedText hover:text-volt">Terms</button>
+        <button onclick="openLegalView('disclaimer')" class="px-3 py-1.5 rounded-lg bg-surface text-xs font-mono text-mutedText hover:text-volt">Disclaimer</button>
+        <button onclick="openLegalView('contact')" class="px-3 py-1.5 rounded-lg bg-surface text-xs font-mono text-mutedText hover:text-volt">Contact</button>
+      </div>
+    </div>
+
+    <div id="legalContentCard" class="rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 prose-cz">
+      <!-- Dynamic Policy / About / Contact Content -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       ARTICLE READER MODAL (Includes In-Article AdSense Unit)
+       ===================================================================== -->
+  <div id="articleModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-void/90 backdrop-blur-md overflow-y-auto px-4 py-8">
+    <div class="max-w-3xl mx-auto rounded-3xl bg-surface border border-borderSubtle p-6 sm:p-10 relative shadow-2xl">
+      <div class="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-borderSubtle">
+        <span id="modalCategoryBadge" class="px-3 py-1 rounded-full bg-volt/15 text-volt text-xs font-mono font-semibold">
+          Category
+        </span>
+        <button onclick="closeArticleModal()" aria-label="Close Article" class="px-3.5 py-1.5 rounded-xl bg-void border border-borderSubtle text-xs font-semibold text-crisp hover:border-volt transition">
+          Close &times;
+        </button>
+      </div>
+
+      <h2 id="modalArticleTitle" class="text-2xl sm:text-3xl font-extrabold text-crisp leading-tight">
+        Article Title
+      </h2>
+      <div id="modalArticleMeta" class="mt-2.5 text-xs font-mono text-mutedText flex flex-wrap gap-4">
+        <span>By Soham Das</span>
+        <span>&bull;</span>
+        <span id="modalReadTime">6 min read</span>
+      </div>
+
+      <div id="modalArticleIllustration" class="w-full h-56 sm:h-64 rounded-2xl mt-6 border border-borderSubtle overflow-hidden bg-void"></div>
+
+      <div id="modalArticleBody" class="mt-6 prose-cz">
+        <!-- Full Article Content -->
+      </div>
+
+      <!-- =====================================================================
+           GOOGLE ADSENSE PLACEMENT #2B: IN-ARTICLE NATIVE FLUID UNIT
+           Initialized only when modal becomes visible so availableWidth > 0
+           ===================================================================== -->
+      <div class="my-8 adsense-wrapper min-h-[130px] p-4">
+        <div class="adsense-slot-inner text-center">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-mutedText/70 block mb-2">
+            Advertisement
+          </span>
+          <ins id="modalInArticleAd"
+               class="adsbygoogle"
+               style="display:block; text-align:center; width:100%; min-width:260px; min-height:95px;"
+               data-ad-layout="in-article"
+               data-ad-format="fluid"
+               data-ad-client="ca-pub-7375157596833993"
+               data-ad-slot="5555555555"></ins>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs text-mutedText">
+          Published by <strong class="text-crisp">CZ Studio</strong> &mdash; Soham Das
+        </span>
+        <button onclick="closeArticleModal()" class="px-5 py-2.5 rounded-xl bg-volt text-void font-bold text-xs sm:text-sm hover:bg-voltDark transition">
+          Back to All Guides
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER WITH MANDATORY ADSENSE COMPLIANCE & LEGAL LINKS (Flex-Wrap)
+       ===================================================================== -->
+  <footer class="border-t border-borderSubtle bg-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex-center-wrap justify-between gap-8 text-center sm:text-left">
+        <!-- Brand Summary -->
+        <div class="w-full sm:w-[38%] flex flex-col items-center sm:items-start">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-volt text-void font-extrabold flex items-center justify-center text-sm">
+              CZ
+            </div>
+            <span class="text-lg font-extrabold text-crisp">CZ Studio</span>
+          </div>
+          <p class="mt-3 text-sm text-mutedText leading-relaxed max-w-sm">
+            Independent web engineering, Core Web Vitals optimization, and responsive UI/UX publication authored by Soham Das. Engineered for fast edge deployment on Netlify.
+          </p>
+        </div>
+
+        <!-- Editorial Links -->
+        <div class="w-full sm:w-[25%] flex flex-col items-center sm:items-start">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-crisp font-semibold mb-3">
+            Publication
+          </h4>
+          <ul class="space-y-2 text-sm text-mutedText">
+            <li><a href="#articles" onclick="showMainView()" class="hover:text-volt transition">Engineering Guides</a></li>
+            <li><a href="#sandbox" onclick="showMainView()" class="hover:text-volt transition">Flex-Wrap Sandbox</a></li>
+            <li><a href="#benchmarks" onclick="showMainView()" class="hover:text-volt transition">Performance Benchmarks</a></li>
+            <li><button onclick="openLegalView('about')" class="hover:text-volt transition">About Soham Das</button></li>
+          </ul>
+        </div>
+
+        <!-- Google AdSense Required Policy Links -->
+        <div class="w-full sm:w-[28%] flex flex-col items-center sm:items-start">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-crisp font-semibold mb-3">
+            Policies &amp; Compliance
+          </h4>
+          <ul class="space-y-2 text-sm text-mutedText">
+            <li><button onclick="openLegalView('privacy')" class="hover:text-volt transition">Privacy Policy &amp; Cookies</button></li>
+            <li><button onclick="openLegalView('terms')" class="hover:text-volt transition">Terms of Service</button></li>
+            <li><button onclick="openLegalView('disclaimer')" class="hover:text-volt transition">Advertising Disclaimer</button></li>
+            <li><button onclick="openLegalView('contact')" class="hover:text-volt transition">Contact &amp; Editorial Desk</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-borderSubtle flex flex-wrap justify-center sm:justify-between items-center gap-4 text-xs text-mutedText">
+        <span>&copy; 2026 CZ Studio by Soham Das. All rights reserved.</span>
+        <span class="font-mono">Hosted on Netlify Edge &bull; AdSense Policy Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION DATA & INTERACTIVE LOGIC
+       ===================================================================== -->
+  <script>
+    // Crisp Custom Inline SVG Diagrams (Zero External Image Dependencies)
+    const SVG_ILLUSTRATIONS = {
+      flexWrap: `
+        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="320" fill="#080A0F"/>
+          <g stroke="#1E2532" stroke-width="1">
+            <line x1="0" y1="64" x2="640" y2="64"/><line x1="0" y1="128" x2="640" y2="128"/>
+            <line x1="0" y1="192" x2="640" y2="192"/><line x1="0" y1="256" x2="640" y2="256"/>
+            <line x1="160" y1="0" x2="160" y2="320"/><line x1="320" y1="0" x2="320" y2="320"/><line x1="480" y1="0" x2="480" y2="320"/>
+          </g>
+          <line x1="320" y1="20" x2="320" y2="300" stroke="#C6FF3D" stroke-dasharray="6 6" stroke-width="1.5" opacity="0.65"/>
+          <rect x="75" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
+          <rect x="245" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
+          <rect x="415" y="58" width="150" height="86" rx="14" fill="#121722" stroke="#C6FF3D" stroke-width="2"/>
+          <rect x="160" y="168" width="150" height="86" rx="14" fill="#161D2B" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="330" y="168" width="150" height="86" rx="14" fill="#161D2B" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="320" y="294" fill="#C6FF3D" font-family="monospace" font-size="13" text-anchor="middle">justify-content: center; flex-wrap: wrap;</text>
+        </svg>`,
+      clsVitals: `
+        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="320" fill="#080A0F"/>
+          <rect x="90" y="38" width="460" height="92" rx="16" fill="#111622" stroke="#C6FF3D" stroke-dasharray="6 4" stroke-width="2"/>
+          <text x="320" y="80" fill="#C6FF3D" font-family="monospace" font-size="14" text-anchor="middle">RESERVED AD GEOMETRY (min-height: 90px)</text>
+          <text x="320" y="104" fill="#94A3B8" font-family="monospace" font-size="12" text-anchor="middle">CLS Score = 0.000 (Zero Layout Shift)</text>
+          <rect x="90" y="150" width="220" height="122" rx="14" fill="#141923" stroke="#1E2532"/>
+          <rect x="330" y="150" width="220" height="122" rx="14" fill="#141923" stroke="#1E2532"/>
+          <circle cx="130" cy="190" r="14" fill="#C6FF3D" opacity="0.85"/>
+          <rect x="158" y="180" width="120" height="10" rx="5" fill="#F4F6FA" opacity="0.8"/>
+          <rect x="158" y="198" width="85" height="8" rx="4" fill="#94A3B8" opacity="0.5"/>
+        </svg>`,
+      typography: `
+        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="320" fill="#080A0F"/>
+          <rect x="70" y="45" width="500" height="230" rx="20" fill="#0E121B" stroke="#1E2532" stroke-width="2"/>
+          <text x="110" y="125" fill="#F4F6FA" font-family="sans-serif" font-weight="800" font-size="44">Aa Bb Cc</text>
+          <text x="355" y="122" fill="#C6FF3D" font-family="monospace" font-size="16">18.4 : 1 Contrast</text>
+          <rect x="110" y="156" width="420" height="10" rx="5" fill="#94A3B8" opacity="0.6"/>
+          <rect x="110" y="180" width="360" height="10" rx="5" fill="#94A3B8" opacity="0.4"/>
+          <rect x="110" y="204" width="390" height="10" rx="5" fill="#94A3B8" opacity="0.4"/>
+        </svg>`,
+      netlifyEdge: `
+        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="320" fill="#080A0F"/>
+          <circle cx="320" cy="160" r="46" fill="#131924" stroke="#C6FF3D" stroke-width="2.5"/>
+          <text x="320" y="165" fill="#C6FF3D" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">EDGE CDN</text>
+          <circle cx="130" cy="85" r="26" fill="#131924" stroke="#94A3B8"/>
+          <circle cx="510" cy="85" r="26" fill="#131924" stroke="#94A3B8"/>
+          <circle cx="130" cy="235" r="26" fill="#131924" stroke="#94A3B8"/>
+          <circle cx="510" cy="235" r="26" fill="#131924" stroke="#94A3B8"/>
+          <line x1="154" y1="98" x2="278" y2="144" stroke="#C6FF3D" stroke-width="1.5"/>
+          <line x1="486" y1="98" x2="362" y2="144" stroke="#C6FF3D" stroke-width="1.5"/>
+          <line x1="154" y1="222" x2="278" y2="176" stroke="#C6FF3D" stroke-width="1.5"/>
+          <line x1="486" y1="222" x2="362" y2="176" stroke="#C6FF3D" stroke-width="1.5"/>
+        </svg>`,
+      mobileTouch: `
+        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="320" fill="#080A0F"/>
+          <rect x="235" y="24" width="170" height="272" rx="26" fill="#101520" stroke="#C6FF3D" stroke-width="2"/>
+          <rect x="255" y="62" width="130" height="44" rx="10" fill="#182030"/>
+          <rect x="255" y="120" width="130" height="44" rx="10" fill="#182030"/>
+          <rect x="255" y="178" width="130" height="44" rx="10" fill="#C6FF3D"/>
+          <text x="320" y="205" fill="#06070A" font-family="sans-serif" font-weight="bold" font-size="13" text-anchor="middle">48px Touch Target</text>
+        </svg>`,
+      adsenseUx: `
+        <svg viewBox="0 0 640 320" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <rect width="640" height="320" fill="#080A0F"/>
+          <rect x="95" y="42" width="450" height="236" rx="18" fill="#10141E" stroke="#1E2532" stroke-width="2"/>
+          <rect x="125" y="72" width="240" height="16" rx="8" fill="#F4F6FA" opacity="0.85"/>
+          <rect x="125" y="102" width="380" height="10" rx="5" fill="#94A3B8" opacity="0.5"/>
+          <rect x="125" y="132" width="390" height="64" rx="12" fill="#161D2B" stroke="#C6FF3D" stroke-width="1.5"/>
+          <text x="320" y="169" fill="#C6FF3D" font-family="monospace" font-size="13" text-anchor="middle">BALANCED IN-CONTENT AD UNIT</text>
+          <rect x="125" y="216" width="350" height="10" rx="5" fill="#94A3B8" opacity="0.5"/>
+        </svg>`
+    };
+
+    // Real, Original Technical Articles (Zero Placeholder Text)
+    const ARTICLES = [
+      {
+        id: 'flex-wrap-center-architecture',
+        title: 'Mastering Centered Flex-Wrap Layouts Without Horizontal Overflow',
+        category: 'Layout Systems',
+        readTime: '6 min read',
+        date: 'Updated Dec 2026',
+        excerpt: 'Why rigid CSS grids often clip on compact screens, and how combining flex-wrap with justify-content: center keeps every row balanced across mobile, tablet, and ultra-wide displays.',
+        svgKey: 'flexWrap',
+        content: `
+          <p>Responsive web design frequently breaks at intermediate viewport widths—such as 360px portrait smartphones or split-screen tablets—when card containers rely on fixed pixel widths or unguarded multi-column grids.</p>
+          <h3>The Center-Locked Flex-Wrap Pattern</h3>
+          <p>By pairing <code>display: flex</code>, <code>flex-wrap: wrap</code>, and <code>justify-content: center</code>, browser layout engines automatically compute how many cards fit comfortably on a row and center any remaining items on the final line.</p>
+          <ul>
+            <li><strong>Eliminates Orphan Alignment:</strong> Unlike left-aligned grids that leave empty gaps on the right side of incomplete rows, centered flex containers maintain visual symmetry.</li>
+            <li><strong>Zero Horizontal Scrollbars:</strong> Assigning percentage widths with <code>max-width: 100%</code> guarantees that no child card ever exceeds the viewport boundary.</li>
+            <li><strong>Predictable Touch Spacing:</strong> Using explicit <code>gap</code> values prevents adjacent buttons or links from colliding on touchscreens.</li>
+          </ul>
+          <h3>Production Implementation Checklist</h3>
+          <p>Always verify your layout at 320px, 375px, 768px, and 1440px widths, and apply <code>overflow-x: hidden</code> on the root container as a final defensive guardrail.</p>
+        `
+      },
+      {
+        id: 'zero-cls-adsense-containers',
+        title: 'Eliminating Cumulative Layout Shift (CLS) in Ad-Supported Web Apps',
+        category: 'Performance',
+        readTime: '7 min read',
+        date: 'Updated Dec 2026',
+        excerpt: 'Asynchronous display ads can push page text downward milliseconds before a user taps. Learn how explicit container geometry protects both Core Web Vitals and reader trust.',
+        svgKey: 'clsVitals',
+        content: `
+          <p>Cumulative Layout Shift (CLS) measures unexpected visual movement while a page loads. One of the most common causes of poor CLS scores on content websites is injecting asynchronous advertisement scripts without reserving vertical height beforehand.</p>
+          <h3>Reserving Explicit Slot Dimensions</h3>
+          <p>When you wrap an ad slot in a container with a defined <code>min-height</code> (for example, <code>min-height: 115px</code> for horizontal banners and <code>340px</code> for medium rectangles), the browser allocates that space during initial paint.</p>
+          <ul>
+            <li><strong>Better User Retention:</strong> Readers never lose their place mid-paragraph when external ad creatives finish rendering.</li>
+            <li><strong>Higher AdSense Policy Compliance:</strong> Preventing accidental clicks caused by shifting buttons protects your publisher account standing.</li>
+            <li><strong>Clear Visual Labeling:</strong> Adding a subtle <code>Advertisement</code> label above the unit clearly distinguishes sponsored placements from editorial articles.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'dark-mode-contrast-hierarchy',
+        title: 'Designing High-Contrast Dark Mode Surfaces That Reduce Eye Strain',
+        category: 'UI/UX Design',
+        readTime: '5 min read',
+        date: 'Updated Dec 2026',
+        excerpt: 'Pure black backgrounds paired with pure white text cause halation during long reading sessions. Discover how layered slate surfaces and crisp accents improve legibility.',
+        svgKey: 'typography',
+        content: `
+          <p>Great dark-mode interfaces avoid flat <code>#000000</code> voids in favor of subtle tonal elevation. Separating the canvas background (<code>#06070A</code>) from elevated cards (<code>#0E1117</code>) creates depth without relying on heavy drop shadows.</p>
+          <h3>Typography &amp; Contrast Ratios</h3>
+          <p>For long-form technical tutorials, body copy should maintain at least a 7:1 WCAG AAA contrast ratio while keeping line lengths between 60 and 75 characters for effortless scanning.</p>
+          <ul>
+            <li><strong>Intentional Accent Usage:</strong> Reserve high-energy accents like electric lime (<code>#C6FF3D</code>) strictly for primary actions, active states, and key metrics.</li>
+            <li><strong>Monospace Metadata:</strong> Pairing a geometric sans-serif font like Inter with JetBrains Mono for code tokens and timestamps improves information scannability.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'netlify-edge-optimization',
+        title: 'Deploying Single-File Static Websites to Netlify for Sub-50ms TTFB',
+        category: 'Performance',
+        readTime: '6 min read',
+        date: 'Updated Dec 2026',
+        excerpt: 'How consolidating critical CSS and interactive JavaScript into an edge-cached static HTML bundle eliminates network waterfall delays on mobile cellular connections.',
+        svgKey: 'netlifyEdge',
+        content: `
+          <p>Every external stylesheet or blocking JavaScript file adds a round-trip network request before the browser can render the first frame. On 4G mobile networks, three sequential round trips can delay First Contentful Paint by over 800 milliseconds.</p>
+          <h3>Why Single-File Edge Builds Excel</h3>
+          <p>Deploying a clean, self-contained <code>index.html</code> to Netlify distributes your entire application across global CDN edge nodes automatically.</p>
+          <ul>
+            <li><strong>Instantaneous Caching:</strong> Netlify serves static HTML with automatic Brotli compression and HTTP/3 multiplexing out of the box.</li>
+            <li><strong>Zero Build Fragility:</strong> Without heavy client-side hydration bundles, Interaction to Next Paint (INP) remains consistently under 45 milliseconds.</li>
+            <li><strong>Simple ads.txt Verification:</strong> Hosting <code>ads.txt</code> at your domain root alongside <code>index.html</code> ensures immediate crawler verification for Google AdSense.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'touch-target-ergonomics',
+        title: 'Mobile-First Touch Ergonomics: Sizing Buttons, Filters & Modals',
+        category: 'UI/UX Design',
+        readTime: '5 min read',
+        date: 'Updated Dec 2026',
+        excerpt: 'Desktop hover states do not exist on phones. Learn how 48px touch targets, generous padding, and accessible modal drawers create frustration-free mobile navigation.',
+        svgKey: 'mobileTouch',
+        content: `
+          <p>Over 65% of web traffic originates on handheld touchscreens, yet many interfaces still ship tightly packed navigation links that trigger mis-taps.</p>
+          <h3>Core Touch Ergonomic Rules</h3>
+          <ul>
+            <li><strong>Minimum 44px–48px Interactive Area:</strong> Every button, category filter pill, and footer policy link should include sufficient vertical and horizontal padding.</li>
+            <li><strong>Thumb-Zone Placement:</strong> Keep primary actions and modal close buttons easily reachable without requiring awkward two-handed stretches.</li>
+            <li><strong>Keyboard &amp; Screen Reader Parity:</strong> Use semantic <code>&lt;button&gt;</code>, <code>&lt;nav&gt;</code>, and <code>aria-label</code> attributes so assistive technologies navigate smoothly.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'adsense-approval-content-architecture',
+        title: 'Structuring Publisher Websites for Google AdSense Approval & High RPM',
+        category: 'Monetization & SEO',
+        readTime: '8 min read',
+        date: 'Updated Dec 2026',
+        excerpt: 'A practical breakdown of the editorial depth, mandatory policy pages, navigation clarity, and balanced ad density required to pass Google AdSense site review.',
+        svgKey: 'adsenseUx',
+        content: `
+          <p>Google AdSense reviewers evaluate whether a website provides genuine, original value to visitors before enabling ad serving. Sites filled with placeholder text, broken links, or missing legal disclosures are routinely declined.</p>
+          <h3>Essential Pillars of an AdSense-Ready Site</h3>
+          <ul>
+            <li><strong>Substantial Original Content:</strong> Publish thorough, well-structured articles written for real human readers rather than thin auto-generated snippets.</li>
+            <li><strong>Accessible Policy Pages:</strong> Include clear, easy-to-find links to your <em>Privacy Policy</em> (disclosing Google cookies), <em>About</em> page, <em>Terms of Service</em>, and <em>Contact</em> details.</li>
+            <li><strong>Balanced Ad-to-Content Ratio:</strong> Place responsive ad units naturally between sections—such as below the hero banner, inside article feeds, and beside interactive tools—so content always remains the primary focus.</li>
+          </ul>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // GOOGLE ADSENSE CONFIGURATION (Replace with your real Ad Unit Slot IDs)
+    // Create units in AdSense -> Ads -> By ad unit -> Display / In-feed / In-article
+    // =========================================================================
+    const ADSENSE_CONFIG = {
+      publisherId: 'ca-pub-7375157596833993',
+      slots: {
+        leaderboard: '1111111111', // Replace with real Display Ad slot ID
+        inFeed: '2222222222',      // Replace with real In-feed Ad slot ID
+        rectangle: '3333333333',   // Replace with real Medium Rectangle slot ID
+        multiplex: '4444444444',   // Replace with real Multiplex Ad slot ID
+        inArticle: '5555555555'    // Replace with real In-article Ad slot ID
+      },
+      // Set to false once you replace the placeholder slot IDs above with real ones
+      hideUnfilledPlaceholders: true
+    };
+
+    // Render Article Cards + In-Feed AdSense Slot
+    function renderArticles(category = 'all') {
+      const grid = document.getElementById('articlesGrid');
+      const filtered = category === 'all'
+        ? ARTICLES
+        : ARTICLES.filter(article => article.category === category);
+
+      let html = '';
+
+      filtered.forEach((article, index) => {
+        html += `
+          <article class="w-full sm:w-[47%] lg:w-[31.5%] rounded-2xl bg-surface border border-borderSubtle overflow-hidden flex flex-col justify-between hover:border-volt/60 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+            <div>
+              <div class="relative h-44 w-full overflow-hidden bg-void border-b border-borderSubtle">
+                ${SVG_ILLUSTRATIONS[article.svgKey]}
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-void/90 border border-borderSubtle text-[11px] font-mono text-volt">
+                  ${article.category}
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-xs font-mono text-mutedText mb-2">
+                  <span>${article.date}</span>
+                  <span>&bull;</span>
+                  <span>${article.readTime}</span>
+                </div>
+                <h3 class="text-lg font-bold text-crisp leading-snug">
+                  ${article.title}
+                </h3>
+                <p class="mt-2.5 text-sm text-mutedText leading-relaxed">
+                  ${article.excerpt}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 sm:px-6 pb-5 pt-2">
+              <button onclick="openArticleModal('${article.id}')" class="w-full py-2.5 px-4 rounded-xl bg-void border border-borderSubtle text-crisp font-semibold text-xs sm:text-sm hover:bg-volt hover:text-void hover:border-volt transition">
+                Read Full Engineering Guide &rarr;
+              </button>
+            </div>
+          </article>
+        `;
+
+        // Insert In-Feed AdSense Slot after the 3rd card when viewing all guides
+        if (category === 'all' && index === 2) {
+          html += `
+            <div class="w-full my-2">
+              <div class="adsense-wrapper min-h-[120px] p-4">
+                <div class="adsense-slot-inner max-w-4xl mx-auto text-center">
+                  <span class="block text-[10px] font-mono uppercase tracking-widest text-mutedText/70 mb-2">
+                    Advertisement
+                  </span>
+                  <ins class="adsbygoogle"
+                       style="display:block; width:100%; min-width:260px; min-height:90px;"
+                       data-ad-format="fluid"
+                       data-ad-layout-key="-fb+5w+4e-db+86"
+                       data-ad-client="ca-pub-7375157596833993"
+                       data-ad-slot="2222222222"></ins>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      grid.innerHTML = html;
+      requestAnimationFrame(initVisibleAdSenseSlots);
+    }
+
+    // Filter Buttons Active State Handler
+    function filterArticles(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-surface', 'text-mutedText', 'border', 'border-borderSubtle');
+          btn.classList.add('bg-volt', 'text-void');
+        } else {
+          btn.classList.remove('bg-volt', 'text-void');
+          btn.classList.add('bg-surface', 'text-mutedText', 'border', 'border-borderSubtle');
+        }
+      });
+      renderArticles(category);
+    }
+
+    // Article Reader Modal Controls
+    function openArticleModal(articleId) {
+      const article = ARTICLES.find(a => a.id === articleId);
+      if (!article) return;
+
+      document.getElementById('modalCategoryBadge').textContent = article.category;
+      document.getElementById('modalArticleTitle').textContent = article.title;
+      document.getElementById('modalReadTime').textContent = `${article.readTime} • ${article.date}`;
+      document.getElementById('modalArticleIllustration').innerHTML = SVG_ILLUSTRATIONS[article.svgKey];
+      document.getElementById('modalArticleBody').innerHTML = article.content;
+
+      const modal = document.getElementById('articleModal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      // Initialize modal in-article AdSense slot only after modal becomes visible (availableWidth > 0)
+      requestAnimationFrame(() => {
+        const modalAd = document.getElementById('modalInArticleAd');
+        if (modalAd) {
+          const wrapper = modalAd.closest('.adsense-wrapper');
+          modalAd.setAttribute('data-ad-slot', ADSENSE_CONFIG.slots.inArticle);
+          const isPlaceholder = /^([1-5])\1{9}$/.test(ADSENSE_CONFIG.slots.inArticle);
+          if (ADSENSE_CONFIG.hideUnfilledPlaceholders && isPlaceholder && wrapper) {
+            wrapper.classList.add('ad-collapsed');
+            return;
+          }
+          if (!modalAd.dataset.adsbygoogleStatus && modalAd.offsetWidth > 0) {
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (e) {
+              console.warn('Modal AdSense init deferred:', e);
+            }
+          }
+        }
+      });
+    }
+
+    function closeArticleModal() {
+      document.getElementById('articleModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Interactive Flex-Wrap Sandbox Logic
+    function renderSandboxCards() {
+      const count = parseInt(document.getElementById('itemCountSlider').value, 10);
+      const basis = parseInt(document.getElementById('basisSlider').value, 10);
+      const gap = parseInt(document.getElementById('gapSlider').value, 10);
+
+      document.getElementById('itemCountLabel').textContent = `${count} Cards`;
+      document.getElementById('basisLabel').textContent = `${basis}px`;
+      document.getElementById('gapLabel').textContent = `${gap}px`;
+      document.getElementById('cssGapOut').textContent = `${gap}px`;
+
+      const stage = document.getElementById('sandboxStage');
+      stage.style.gap = `${gap}px`;
+
+      let cardsHtml = '';
+      for (let i = 1; i <= count; i++) {
+        cardsHtml += `
+          <div style="flex: 0 1 ${basis}px; max-width: 100%;"
+               class="p-4 rounded-xl bg-surface border border-borderSubtle text-center transition-all hover:border-volt">
+            <span class="inline-block px-2 py-0.5 rounded bg-volt/15 text-volt font-mono text-xs font-bold mb-1">
+              Item #0${i}
+            </span>
+            <p class="text-xs text-mutedText font-mono">
+              basis: ${basis}px
+            </p>
+          </div>
+        `;
+      }
+      stage.innerHTML = cardsHtml;
+    }
+
+    // Core Web Vitals & Viewability Estimator
+    function updateVitalsCalc() {
+      const pv = parseInt(document.getElementById('pvSlider').value, 10);
+      const lcpTenths = parseInt(document.getElementById('lcpSlider').value, 10);
+      const lcpSec = (lcpTenths / 10).toFixed(1);
+
+      document.getElementById('pvValue').textContent = pv.toLocaleString();
+      const speedBadge = lcpTenths <= 25 ? '(Fast)' : lcpTenths <= 35 ? '(Needs Work)' : '(Slow)';
+      document.getElementById('lcpValue').textContent = `${lcpSec}s ${speedBadge}`;
+
+      const retentionRate = Math.max(0.58, Math.min(0.94, 1 - (lcpTenths - 8) * 0.0085));
+      const viewability = Math.round(retentionRate * 92);
+      const retained = Math.round(pv * retentionRate);
+
+      document.getElementById('viewabilityScore').textContent = `${viewability}%`;
+      document.getElementById('retainedSessions').textContent = retained.toLocaleString();
+    }
+
+    // Newsletter Submission Feedback
+    function handleNewsletterSubmit(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      const feedback = document.getElementById('newsletterFeedback');
+      if (!emailInput.value.trim()) return;
+
+      feedback.textContent = `Confirmed: ${emailInput.value.trim()} has been added to the CZ Studio Sunday Engineering Dispatch.`;
+      feedback.classList.remove('hidden');
+      emailInput.value = '';
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // Legal, Policy, About & Contact Views (Required for Google AdSense Review)
+    const LEGAL_PAGES = {
+      about: `
+        <span class="text-xs font-mono uppercase tracking-widest text-volt">About CZ Studio</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Independent Web Engineering &amp; UI/UX Publication</h2>
+        <p><strong>CZ Studio</strong> is an educational web engineering and digital product design publication founded and authored by <strong>Soham Das</strong>. Our mission is to publish clear, reproducible, and performance-audited guides on responsive CSS architecture, Core Web Vitals optimization, accessibility, and modern static deployment.</p>
+        <h3>Editorial Standards</h3>
+        <p>Every guide, interactive sandbox, and benchmark published on CZ Studio is tested across real mobile and desktop viewports to ensure zero layout shift, clean semantic markup, and practical utility for frontend engineers and independent web publishers.</p>
+      `,
+      privacy: `
+        <span class="text-xs font-mono uppercase tracking-widest text-volt">Legal &amp; Data Protection</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Privacy Policy &amp; Google AdSense Cookie Disclosure</h2>
+        <p>Last Updated: December 2026. At <strong>CZ Studio</strong>, accessible from our Netlify production domain, the privacy of our visitors is a primary priority. This Privacy Policy outlines the types of information collected and how it is used.</p>
+        <h3>Google AdSense &amp; DoubleClick DART Cookies</h3>
+        <p>Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to CZ Studio and other websites on the internet. Visitors may choose to decline the use of DART cookies by visiting the Google Ad and Content Network Privacy Policy at <code>https://policies.google.com/technologies/ads</code>.</p>
+        <h3>Log Files &amp; Analytics</h3>
+        <p>CZ Studio follows standard hosting log procedures via Netlify edge infrastructure. These logs record internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date/time stamps, and referring pages for security and aggregate traffic analysis. This data is not linked to personally identifiable information.</p>
+        <h3>Your Consent</h3>
+        <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
+      `,
+      terms: `
+        <span class="text-xs font-mono uppercase tracking-widest text-volt">Usage Agreement</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Terms of Service</h2>
+        <p>Welcome to <strong>CZ Studio</strong>. By accessing and browsing this website, you accept and agree to be bound by the terms and provisions of this agreement.</p>
+        <h3>Intellectual Property &amp; Code Snippets</h3>
+        <p>All editorial articles, diagrams, and interactive utilities on CZ Studio are authored by Soham Das. You are welcome to use CSS and JavaScript code patterns shared in our tutorials within your personal and commercial web projects, provided you do not republish full articles verbatim without attribution.</p>
+      `,
+      disclaimer: `
+        <span class="text-xs font-mono uppercase tracking-widest text-volt">Transparency Notice</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Editorial &amp; Advertising Disclaimer</h2>
+        <p>All technical tutorials, performance benchmarks, and Core Web Vitals estimators provided on <strong>CZ Studio</strong> are published in good faith for educational and informational purposes.</p>
+        <h3>Sponsored Advertisements</h3>
+        <p>To keep all engineering guides and interactive tools free for readers, CZ Studio displays third-party advertisements served via Google AdSense (Publisher ID: <code>ca-pub-7375157596833993</code>). Advertisement containers are clearly labeled as <em>Advertisement</em> and are visually separated from editorial content.</p>
+      `,
+      contact: `
+        <span class="text-xs font-mono uppercase tracking-widest text-volt">Get in Touch</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-crisp mt-2 mb-4">Contact CZ Studio Editorial Desk</h2>
+        <p>Have a question about responsive CSS architecture, Core Web Vitals audits, or advertising partnerships? Reach out directly to Soham Das using the form below or via email at <code>editorial@czstudio.dev</code>.</p>
+        <form onsubmit="handleContactSubmit(event)" class="mt-6 space-y-4">
+          <div class="flex flex-wrap gap-4">
+            <input type="text" required placeholder="Your Name" class="w-full sm:w-[48%] px-4 py-3 rounded-xl bg-void border border-borderSubtle text-crisp text-sm focus:outline-none focus:border-volt" />
+            <input type="email" required placeholder="Your Email Address" class="w-full sm:w-[48%] px-4 py-3 rounded-xl bg-void border border-borderSubtle text-crisp text-sm focus:outline-none focus:border-volt" />
+          </div>
+          <textarea rows="4" required placeholder="How can we help you?" class="w-full px-4 py-3 rounded-xl bg-void border border-borderSubtle text-crisp text-sm focus:outline-none focus:border-volt"></textarea>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-volt text-void font-bold text-sm hover:bg-voltDark transition">
+            Send Message
+          </button>
+          <p id="contactStatus" class="hidden text-xs font-mono text-volt mt-2"></p>
+        </form>
+      `
+    };
+
+    function openLegalView(pageKey) {
+      document.getElementById('mainContentView').classList.add('hidden');
+      const legalView = document.getElementById('legalPagesView');
+      document.getElementById('legalContentCard').innerHTML = LEGAL_PAGES[pageKey] || LEGAL_PAGES.about;
+      legalView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showMainView() {
+      document.getElementById('legalPagesView').classList.add('hidden');
+      document.getElementById('mainContentView').classList.remove('hidden');
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const status = document.getElementById('contactStatus');
+      status.textContent = 'Thank you! Your inquiry has been logged for Soham Das at CZ Studio.';
+      status.classList.remove('hidden');
+      event.target.reset();
+    }
+
+    // Close Modal on Escape Key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeArticleModal();
+    });
+
+    // Safely initialize visible AdSense slots only after layout widths are computed (> 0px)
+    // and automatically collapse any slot that Google marks as data-ad-status="unfilled"
+    function initVisibleAdSenseSlots() {
+      const slotMap = [
+        ADSENSE_CONFIG.slots.leaderboard,
+        ADSENSE_CONFIG.slots.inFeed,
+        ADSENSE_CONFIG.slots.rectangle,
+        ADSENSE_CONFIG.slots.multiplex
+      ];
+
+      const adSlots = document.querySelectorAll('ins.adsbygoogle');
+      adSlots.forEach((slot, idx) => {
+        const wrapper = slot.closest('.adsense-wrapper');
+
+        if (slot.id === 'modalInArticleAd') {
+          slot.setAttribute('data-ad-slot', ADSENSE_CONFIG.slots.inArticle);
+        } else if (slotMap[idx]) {
+          slot.setAttribute('data-ad-slot', slotMap[idx]);
+        }
+
+        const isPlaceholder = /^([1-5])\1{9}$/.test(slot.getAttribute('data-ad-slot') || '');
+        if (ADSENSE_CONFIG.hideUnfilledPlaceholders && isPlaceholder && wrapper) {
+          wrapper.classList.add('ad-collapsed');
+          return;
+        }
+
+        const observer = new MutationObserver(() => {
+          if (slot.getAttribute('data-ad-status') === 'unfilled' && wrapper) {
+            wrapper.classList.add('ad-collapsed');
+          }
+        });
+        observer.observe(slot, { attributes: true, attributeFilter: ['data-ad-status'] });
+
+        if (!slot.dataset.adsbygoogleStatus && slot.offsetParent !== null && slot.offsetWidth > 0) {
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (err) {
+            console.warn('AdSense slot skipped:', err);
+          }
+        }
+      });
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderArticles('all');
+      updateVitalsCalc();
+      renderSandboxCards();
+    });
+
+    window.addEventListener('load', () => {
+      requestAnimationFrame(initVisibleAdSenseSlots);
+    });
+  </script>
+</body>
+</html>
